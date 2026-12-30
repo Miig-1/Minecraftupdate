@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " G ",
+    "GSG",
+    " G "
+  ],
+  "key": {
+    "G": "minecraft:packed_ice",
+    "S": "minecraft:snowball"
+  },
+  "result": {
+    "id": "geloplus:gelo_runico",
+    "count": 4
+  }
+}

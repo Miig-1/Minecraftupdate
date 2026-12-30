@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "geloplus",
+  "version": "0.1.0",
+  "name": "Gelo Plus",
+  "description": "Primeiro teste: o bloco Gelo Rúnico.",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "io.github.miig1.geloplus.GeloPlus"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
