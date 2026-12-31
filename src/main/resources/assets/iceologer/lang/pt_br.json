@@ -1,1 +1,6 @@
-{"entity.iceologer.iceologer":"Iceologer","item.iceologer.iceologer_spawn_egg":"Ovo gerador de Iceologer"}
+{
+ "entity.iceologer.iceologer": "Iceologer",
+ "item.iceologer.iceologer_spawn_egg": "Ovo gerador de Iceologer",
+ "item.iceologer.totem_congelado": "Totem Congelado",
+ "effect.iceologer.resistencia_frio": "Resistência ao Frio"
+}

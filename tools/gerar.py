@@ -94,3 +94,14 @@ for t, pt in pontas.items():
 salvar(f'{R}/items/flecha.json', {'model': {'type': 'minecraft:select', 'property': 'minecraft:custom_model_data', 'index': 0,
        'cases': casos, 'fallback': {'type': 'minecraft:model', 'model': 'minecraft:item/arrow'}}})
 print('pontos', len(ponta_i), len(pena_i), len(ponta_e), len(pena_e), 'modelos', len(casos))
+
+# icone do efeito Resistencia ao Frio: o de resistencia ao fogo, em tons de azul
+ic = abrir('assets/minecraft/textures/mob_effect/fire_resistance.png')
+for y in range(ic.height):
+    for x in range(ic.width):
+        c = ic.getpixel((x, y))
+        if c[3]:
+            v = lum(c) / 255
+            ic.putpixel((x, y), (int(60 + 180 * v * v), int(110 + 145 * v), int(170 + 85 * v), c[3]))
+os.makedirs('src/main/resources/assets/iceologer/textures/mob_effect', exist_ok=True)
+ic.save('src/main/resources/assets/iceologer/textures/mob_effect/resistencia_frio.png')
