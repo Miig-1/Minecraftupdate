@@ -4,7 +4,7 @@ on:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -23,3 +23,9 @@ jobs:
         with:
           name: mod-flecheiro
           path: build/libs/*.jar
+      - name: Publicar o jar no ramo download
+        run: |
+          cp build/libs/*.jar /tmp/ && rm /tmp/*-sources.jar 2>/dev/null || true
+          git checkout -q --orphan download && git rm -rqf . && cp /tmp/*.jar .
+          git add -f ./*.jar && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "jar mais recente"
+          git push -qf origin download
