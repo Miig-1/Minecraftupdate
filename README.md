@@ -1,5 +1,3 @@
-# Gelo Plus
+# Oficina do Flecheiro
 
-Mod Fabric para Minecraft 26.4.1. Adiciona o bloco Gelo Rúnico (brilha e escorrega).
-
-Receita: 4 gelos compactados em cruz com 1 bola de neve no meio.
+Mod Fabric para Minecraft 26.4.1. Clique na mesa de flecheiro: ponta (em cima), graveto ou bambu (meio) e um adicional opcional (embaixo).

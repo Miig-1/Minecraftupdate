@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "package": "io.github.miig1.flecheiro.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "MonsterMixin",
+    "SkeletonSpawnMixin",
+    "PiglinSpawnMixin"
+  ],
+  "client": [
+    "client.PaintMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

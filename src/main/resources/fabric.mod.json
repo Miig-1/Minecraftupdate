@@ -1,15 +1,21 @@
 {
   "schemaVersion": 1,
-  "id": "geloplus",
-  "version": "0.1.0",
-  "name": "Gelo Plus",
-  "description": "Primeiro teste: o bloco Gelo Rúnico.",
+  "id": "flecheiro",
+  "version": "0.2.0",
+  "name": "Oficina do Flecheiro",
+  "description": "Mesa de flecheiro com pontas, hastes e efeitos.",
   "environment": "*",
   "entrypoints": {
     "main": [
-      "io.github.miig1.geloplus.GeloPlus"
+      "io.github.miig1.flecheiro.Flecheiro"
+    ],
+    "client": [
+      "io.github.miig1.flecheiro.client.FlecheiroClient"
     ]
   },
+  "mixins": [
+    "flecheiro.mixins.json"
+  ],
   "depends": {
     "fabricloader": ">=0.20.1",
     "minecraft": "~26.4",
