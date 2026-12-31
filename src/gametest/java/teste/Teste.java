@@ -23,6 +23,12 @@ public class Teste implements FabricClientGameTest {
                     "summon iceologer:iceologer 0.5 100 4.5 {NoAI:1b,Rotation:[180f,0f]}"}) srv.runCommand(c);
             ctx.waitTicks(40);
             ctx.takeScreenshot("1_iceologer");
+            srv.runCommand("tp @a 0.5 100 2.3 0 15");
+            ctx.waitTicks(10);
+            ctx.takeScreenshot("3_frente");
+            srv.runCommand("tp @e[type=iceologer:iceologer] 0.5 100 4.5 140 0");
+            ctx.waitTicks(30);
+            ctx.takeScreenshot("4_lado");
             srv.runCommand("kill @e[type=iceologer:iceologer]");
             ctx.waitTicks(30);
             srv.runOnServer(s -> {
