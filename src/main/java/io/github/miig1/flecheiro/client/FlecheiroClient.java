@@ -5,14 +5,16 @@ import io.github.miig1.flecheiro.Tinta;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.core.WritableRegistry;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 
 public class FlecheiroClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
-        EntityRenderers.register(Flecheiro.ENTIDADE, FlechaRenderer::new);
-        MenuScreens.register(Flecheiro.MENU, FlecheiroScreen::new);
+        EntityRenderers.register((WritableRegistry) BuiltInClientRegistries.ENTITY_RENDERER, Flecheiro.ENTIDADE, FlechaRenderer::new);
+        MenuScreens.register((WritableRegistry) BuiltInClientRegistries.MENU_SCREEN, Flecheiro.MENU, FlecheiroScreen::new);
         HudElementRegistry.addLast(Flecheiro.id("tinta"), graphics -> {
             Minecraft mc = Minecraft.getInstance();
             if (mc.player == null) return;

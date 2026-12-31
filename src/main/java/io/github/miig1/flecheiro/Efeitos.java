@@ -46,7 +46,7 @@ public final class Efeitos {
         double d = 48 * 48;
         for (Barulho b : BARULHOS) {
             if (b.nivel() != nivel) continue;
-            double atual = b.pos().getCenter().distanceToSqr(de);
+            double atual = Vec3.atCenterOf(b.pos()).distanceToSqr(de);
             if (atual < d) {
                 d = atual;
                 melhor = b.pos();
@@ -72,7 +72,7 @@ public final class Efeitos {
                     BlockPos alvo = maisPerto(nivel, bat.position());
                     if (alvo == null) continue;
                     bat.setResting(false);
-                    Vec3 ate = alvo.getCenter().subtract(bat.position());
+                    Vec3 ate = Vec3.atCenterOf(alvo).subtract(bat.position());
                     if (ate.lengthSqr() > 2) bat.setDeltaMovement(ate.normalize().scale(0.25));
                 }
             }

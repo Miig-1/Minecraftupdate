@@ -34,14 +34,14 @@ public class FlecheiroMenu extends AbstractContainerMenu {
         this.acesso = acesso;
         for (int i = 0; i < 3; i++) {
             final int n = i;
-            addSlot(new Slot(entrada, i, 48, 17 + i * 18, Slot.Section.OTHER) {
+            addSlot(new Slot(entrada, i, 48, 17 + i * 18, Slot.Section.INPUT) {
                 @Override
                 public boolean mayPlace(ItemStack s) {
                     return aceita(n, s);
                 }
             });
         }
-        addSlot(new Slot(saida, 0, 116, 35, Slot.Section.OTHER) {
+        addSlot(new Slot(saida, 0, 116, 35, Slot.Section.RESULT) {
             @Override
             public boolean mayPlace(ItemStack s) {
                 return false;
@@ -118,7 +118,7 @@ public class FlecheiroMenu extends AbstractContainerMenu {
         for (int i = 0; i < 3; i++) {
             if (!entrada.getItem(i).isEmpty()) entrada.removeItem(i, 1);
         }
-        if (pocao && !p.level().isClientSide()) p.getInventory().placeItemBackInInventory(new ItemStack(Items.GLASS_BOTTLE));
+        if (pocao && !p.level().isClientSide()) p.getInventory().placeItemBackInInventory(new ItemStack(Items.GLASS_BOTTLE), net.minecraft.util.Prediction.SERVER_ONLY);
     }
 
     @Override
