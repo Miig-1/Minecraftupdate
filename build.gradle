@@ -14,3 +14,13 @@ dependencies {
 java {
     toolchain { languageVersion = JavaLanguageVersion.of(25) }
 }
+
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = 'flecheiro-test'
+        enableGameTests = false
+        enableClientGameTests = true
+        eula = true
+    }
+}
