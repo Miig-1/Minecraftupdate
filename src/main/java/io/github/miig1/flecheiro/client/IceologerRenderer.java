@@ -11,6 +11,7 @@ public class IceologerRenderer extends EvokerRenderer<IceologerEntity> {
 
     public IceologerRenderer(EntityRendererProvider.Context contexto) {
         super(contexto);
+        model.getHat().visible = true; // o capuz fica na camada de chapeu
     }
 
     @Override
