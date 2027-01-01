@@ -60,9 +60,9 @@ for n in [f'{a}_{i}' for a in ('skull', 'spine') for i in range(1, 5)]:
         r = ler(gzip.decompress(escrever(raiz)))
         if ovo:
             paleta = r[1]['palette'][2]
-            paleta.append((10, {'Name': (8, 'minecraft:sniffer_egg')}))
+            paleta.append((10, {'id': (8, 'minecraft:sniffer_egg')}))
             blocos = r[1]['blocks'][2]
-            ossos = [b for b in blocos if paleta[b[1]['state'][1]][1]['Name'][1] == 'minecraft:bone_block']
+            ossos = [b for b in blocos if paleta[b[1]['state'][1]][1]['id'][1] == 'minecraft:bone_block']
             baixo = min(b[1]['pos'][2][1][1] for b in ossos)
             fundo = [b for b in ossos if b[1]['pos'][2][1][1] == baixo]
             fundo[len(fundo) // 2][1]['state'] = (3, len(paleta) - 1)
