@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "id": "flecheiro",
-  "version": "0.2.0",
-  "name": "Oficina do Flecheiro",
+  "version": "0.4.0",
+  "name": "VanillaLikeUpdate",
   "description": "Mesa de flecheiro com pontas, hastes e efeitos.",
   "environment": "*",
   "entrypoints": {

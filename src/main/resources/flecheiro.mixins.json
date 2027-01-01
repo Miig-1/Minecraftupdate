@@ -5,7 +5,11 @@
   "mixins": [
     "MonsterMixin",
     "SkeletonSpawnMixin",
-    "PiglinSpawnMixin"
+    "PiglinSpawnMixin",
+    "MansaoMixin",
+    "InicioMansaoMixin",
+    "MadeiraMansaoMixin",
+    "FrioMixin"
   ],
   "client": [
     "client.PaintMixin"
