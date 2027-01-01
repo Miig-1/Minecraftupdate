@@ -19,7 +19,7 @@ public final class Mansao {
     private static String[] madeiras() {
         ResourceKey<Biome> b = BIOMA.get();
         if (b == Biomes.OLD_GROWTH_BIRCH_FOREST) return new String[] {"birch", "oak"};
-        if (b == Biomes.SNOWY_TAIGA) return new String[] {"spruce", "pale_oak"};
+        if (b == Biomes.SNOWY_TAIGA) return new String[] {"spruce", "birch"};
         if (b == Biomes.WOODED_BADLANDS) return new String[] {"oak", "dark_oak"};
         return null;
     }
@@ -40,7 +40,11 @@ public final class Mansao {
                     if (nome.equals("birch_log") || nome.equals("birch_leaves")) continue;
                     if (nome.contains("dark_oak")) novo = nome.replace("dark_oak", novas[0]);
                     else if (nome.contains("birch")) novo = nome.replace("birch", novas[1]);
-                    if (novo == null || novo.equals(nome)) continue;
+                    if (novo == null) continue;
+                    // fora da mansao nevada, os troncos ficam descascados
+                    if (BIOMA.get() != Biomes.SNOWY_TAIGA && (novo.endsWith("_log") || novo.endsWith("_wood"))
+                            && !novo.startsWith("stripped_")) novo = "stripped_" + novo;
+                    if (novo.equals(nome)) continue;
                     Block bloco = BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace(novo));
                     if (!bloco.defaultBlockState().isAir()) level.setBlock(pos, bloco.withPropertiesOf(antes), 2);
                 }

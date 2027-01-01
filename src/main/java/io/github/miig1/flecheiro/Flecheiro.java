@@ -82,5 +82,6 @@ public class Flecheiro implements ModInitializer {
         Efeitos.registrar();
         Mundo.registrar();
         Iceologer.registrar();
+        Extras.registrar();
     }
 }

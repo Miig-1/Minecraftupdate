@@ -4,3 +4,9 @@ src/main/resources/assets/flecheiro/textures/
 src/main/resources/assets/flecheiro/models/
 src/main/resources/assets/flecheiro/items/
 src/main/resources/assets/iceologer/textures/mob_effect/
+src/main/resources/assets/vanillalike/textures/item/*_egg.png
+src/main/resources/assets/vanillalike/models/item/*_egg.json
+src/main/resources/assets/*/items/*_spawn_egg.json
+src/main/resources/data/vanillalike/structure/
+src/main/resources/data/vanillalike/worldgen/
+src/main/resources/data/vanillalike/tags/

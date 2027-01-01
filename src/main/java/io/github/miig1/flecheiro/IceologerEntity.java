@@ -1,6 +1,8 @@
 package io.github.miig1.flecheiro;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
@@ -35,7 +37,7 @@ public class IceologerEntity extends SpellcasterIllager {
         return Monster.createMonsterAttributes()
                 .add(Attributes.MOVEMENT_SPEED, 0.5)
                 .add(Attributes.FOLLOW_RANGE, 16.0)
-                .add(Attributes.MAX_HEALTH, 24.0);
+                .add(Attributes.MAX_HEALTH, 36.0);
     }
 
     @Override
@@ -44,6 +46,7 @@ public class IceologerEntity extends SpellcasterIllager {
         goalSelector.addGoal(0, new FloatGoal(this));
         goalSelector.addGoal(1, new SpellcasterCastingSpellGoal());
         goalSelector.addGoal(2, new AvoidEntityGoal<>(this, Player.class, 8.0F, 0.6, 1.0));
+        goalSelector.addGoal(3, new EspinhosGoal());
         goalSelector.addGoal(4, new GeloGoal());
         goalSelector.addGoal(8, new RandomStrollGoal(this, 0.6));
         goalSelector.addGoal(9, new LookAtPlayerGoal(this, Player.class, 3.0F, 1.0F));
@@ -52,6 +55,72 @@ public class IceologerEntity extends SpellcasterIllager {
         targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true).setUnseenMemoryTicks(300));
         targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, AbstractVillager.class, false).setUnseenMemoryTicks(300));
         targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, IronGolem.class, false));
+    }
+
+    private void comando(ServerLevel nivel, Vec3 onde, String texto) {
+        var servidor = nivel.getServer();
+        servidor.getCommands().performPrefixedCommand(servidor.createCommandSourceStack()
+                .withLevel(nivel).withPosition(onde).withSuppressedOutput(), texto);
+    }
+
+    /** Um espinho de gelo no chao; "atraso" em ticks antes de comecar a subir. */
+    private void espinho(ServerLevel nivel, double x, double y, double z, int atraso) {
+        BlockPos p = BlockPos.containing(x, y, z);
+        for (int i = 0; i < 4 && nivel.getBlockState(p.below()).isAir(); i++) p = p.below();
+        for (int i = 0; i < 4 && !nivel.getBlockState(p).canBeReplaced(); i++) p = p.above();
+        comando(nivel, new Vec3(x, p.getY(), z), "function iceologer:espinho {atraso:" + atraso + "}");
+    }
+
+    /** Como as presas do evoker: fila de espinhos ate o alvo, ou dois aneis quando ele chega perto. */
+    private class EspinhosGoal extends SpellcasterUseSpellGoal {
+        @Override
+        public boolean canUse() {
+            LivingEntity alvo = getTarget();
+            return super.canUse() && alvo != null && distanceToSqr(alvo) <= 16 * 16;
+        }
+
+        @Override
+        protected void performSpellCasting() {
+            ServerLevel nivel = (ServerLevel) level();
+            LivingEntity alvo = getTarget();
+            if (alvo == null) return;
+            double y = Math.max(alvo.getY(), getY());
+            if (distanceToSqr(alvo) < 5 * 5) {
+                for (int i = 0; i < 7; i++) {
+                    double a = i * Math.PI * 2 / 7;
+                    espinho(nivel, getX() + Math.cos(a) * 1.7, y, getZ() + Math.sin(a) * 1.7, 0);
+                }
+                for (int i = 0; i < 12; i++) {
+                    double a = i * Math.PI * 2 / 12;
+                    espinho(nivel, getX() + Math.cos(a) * 3.3, y, getZ() + Math.sin(a) * 3.3, 6);
+                }
+            } else {
+                double a = Math.atan2(alvo.getZ() - getZ(), alvo.getX() - getX());
+                for (int i = 0; i < 14; i++) {
+                    espinho(nivel, getX() + Math.cos(a) * 1.25 * (i + 1), y, getZ() + Math.sin(a) * 1.25 * (i + 1), i);
+                }
+            }
+        }
+
+        @Override
+        protected int getCastingTime() {
+            return 20;
+        }
+
+        @Override
+        protected int getCastingInterval() {
+            return 55;
+        }
+
+        @Override
+        protected SoundEvent getSpellPrepareSound() {
+            return SoundEvents.EVOKER_PREPARE_ATTACK;
+        }
+
+        @Override
+        protected IllagerSpell getSpell() {
+            return IllagerSpell.FANGS;
+        }
     }
 
     private class GeloGoal extends SpellcasterUseSpellGoal {
@@ -79,7 +148,7 @@ public class IceologerEntity extends SpellcasterIllager {
 
         @Override
         protected int getCastingInterval() {
-            return 100;
+            return 70;
         }
 
         @Override

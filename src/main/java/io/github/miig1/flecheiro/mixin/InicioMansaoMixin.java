@@ -1,7 +1,6 @@
 package io.github.miig1.flecheiro.mixin;
 
 import io.github.miig1.flecheiro.Mansao;
-import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.StructureManager;
@@ -25,9 +24,9 @@ public class InicioMansaoMixin {
         Mansao.BIOMA.remove();
         if (!(inicio.getStructure() instanceof WoodlandMansionStructure) || inicio.getPieces().isEmpty()) return;
         BoundingBox primeira = inicio.getPieces().get(0).getBoundingBox();
-        BlockPos centro = primeira.getCenter();
+        int x = inicio.getChunkPos().getMinBlockX() + 7, z = inicio.getChunkPos().getMinBlockZ() + 7;
         gerador.getBiomeSource().createUncachedResolver(level.getLevel().getChunkSource().randomState())
-                .getNoiseBiome(centro.getX() >> 2, primeira.minY() >> 2, centro.getZ() >> 2)
+                .getNoiseBiome(x >> 2, primeira.minY() >> 2, z >> 2)
                 .unwrapKey().ifPresent(Mansao.BIOMA::set);
     }
 
