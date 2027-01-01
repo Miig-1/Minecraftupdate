@@ -9,7 +9,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.tags.StructureTags;
 import net.minecraft.world.entity.monster.illager.AbstractIllager;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.phys.AABB;
@@ -85,7 +84,10 @@ public class Teste implements FabricClientGameTest {
                         for (int z = -r; z <= r && onde[0] == null && tentativas < 40; z += 1500) {
                             if (Math.max(Math.abs(x), Math.abs(z)) != r || !res.getNoiseBiome(x >> 2, 25, z >> 2).is(Biomes.SNOWY_TAIGA)) continue;
                             tentativas++;
-                            BlockPos m = level.findNearestMapStructure(StructureTags.ON_WOODLAND_EXPLORER_MAPS, new BlockPos(x, 64, z), 60, false);
+                            var mh = level.registryAccess().lookupOrThrow(Registries.STRUCTURE).get(ResourceKey.create(Registries.STRUCTURE,
+                                    Identifier.withDefaultNamespace("mansion"))).orElseThrow();
+                            var rr = level.getChunkSource().getGenerator().findNearestMapStructure(level, HolderSet.direct(mh), new BlockPos(x, 64, z), 60, false);
+                            BlockPos m = rr == null ? null : rr.getFirst();
                             if (m != null && res.getNoiseBiome((m.getX() + 7) >> 2, 20, (m.getZ() + 7) >> 2).is(Biomes.SNOWY_TAIGA)) onde[0] = m;
                         }
                 log("mansao nevada natural em " + onde[0]);
