@@ -1,28 +1,31 @@
 CPL=$(find ~/.gradle .gradle -name '*.jar' 2>/dev/null | grep -iE 'minecraft|fabric|mixin|authlib|brigadier|datafix|joml' | grep -v sources | tr '\n' ':')
 p(){ echo "##### $1"; javap -cp "$CPL" ${2:--protected} "$1" 2>&1 | grep -vE '^Compiled|lambda\$' | sed 's/net\.minecraft\./M./g; s/java\.lang\./J./g; s/java\.util\.function\./F./g'; }
 g(){ echo "##### $1 ($2)"; javap -cp "$CPL" -protected "$1" 2>&1 | grep -E "$2" | sed 's/net\.minecraft\./M./g'; }
-M=net.minecraft
-echo "##### marker"; javap -cp "$CPL" -c -p 'net.minecraft.world.level.levelgen.structure.structures.WoodlandMansionPieces$WoodlandMansionPiece' | grep -A60 'void handleDataMarker' | grep -E 'ldc|getstatic|invoke' | sed 's/.*\/\/ //' | head -40
-echo "##### classes"; for j in $(echo "$CPL" | tr ':' ' '); do unzip -l $j 2>/dev/null; done | awk '{print $4}' | grep -E '(ModelLayer|EntityModelLayer|SpawnRestriction|EyesLayer|RenderTypes|RenderType|SubmitNodeCollector|BiomeModifications|SpawnPlacements|AbstractBoat|Illusioner|LightningBolt|DustParticleOptions|EntityTypes)[A-Za-z]*\.class$' | sort -u
-p $M.world.level.block.SnifferEggBlock -p
-g $M.world.entity.EntityType 'ILLUSIONER|EVOKER'
-g $M.world.entity.LightningBolt 'setVisualOnly|setDamage'
-g $M.world.level.Level ' explode\('
-g $M.server.level.ServerLevel 'sendParticles\('
-g $M.core.particles.DustParticleOptions 'public'
-g $M.world.entity.Entity ' (canBeCollidedWith|isPickable|hurtServer|addAdditionalSaveData|readAdditionalSaveData|tick|defineSynchedData|isPushable|push|getDismountLocationForPassenger|setDeltaMovement|getDeltaMovement|onGround|isInWater|playerTouch|getControllingPassenger)\('
-g $M.network.syncher.SynchedEntityData 'defineId|public .* get\(|set\('
-g $M.world.entity.animal.Animal 'isFood|getBreedOffspring|mobInteract|canMate|spawnChildFromBreeding|checkAnimalSpawnRules|createAnimalAttributes|usePlayerItem|setInLove'
-g $M.world.entity.AgeableMob 'getBreedOffspring|isBaby|finalizeSpawn'
-p $M.client.model.geom.builders.CubeListBuilder
-p $M.client.model.geom.builders.PartDefinition
-p $M.client.model.geom.builders.LayerDefinition
-p $M.client.model.geom.builders.MeshDefinition
-p $M.client.model.geom.PartPose
-g $M.client.model.geom.ModelPart 'public (float|boolean|boolean)? ?[a-zA-Z]+;|getChild|public .* (x|y|z|xRot|yRot|zRot|visible);'
-p $M.client.model.EntityModel
-p $M.client.renderer.entity.MobRenderer
-p $M.client.renderer.entity.EntityRenderer
-p $M.client.renderer.entity.state.LivingEntityRenderState -public
-p $M.client.renderer.entity.state.EntityRenderState -public
-g $M.client.renderer.entity.LivingEntityRenderer 'addLayer|getTextureLocation|setupRotations|extractRenderState'
+echo "##### marker"; javap -cp "$CPL" -c -p 'net.minecraft.world.level.levelgen.structure.structures.WoodlandMansionPieces$WoodlandMansionPiece' | grep -E 'String |EntityTypes\.' | sed 's/.*\/\/ //' | sort -u | tr '\n' ';'
+echo; M=net.minecraft
+g $M.world.entity.EntityTypes ' (ILLUSIONER|EVOKER);'
+g $M.world.entity.monster.illager.Illusioner 'Illusioner\('
+p $M.client.renderer.OrderedSubmitNodeCollector
+p net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry -public
+p net.fabricmc.fabric.api.biome.v1.BiomeModifications -public
+p net.fabricmc.fabric.api.biome.v1.BiomeSelectors -public
+g $M.world.entity.SpawnPlacements 'register\('
+p $M.client.renderer.entity.layers.EyesLayer
+g $M.client.renderer.rendertype.RenderTypes ' (eyes|entityCutout|entityTranslucent|entityCutoutNoCull|entitySolid|entityTranslucentEmissive)\('
+p $M.world.level.storage.ValueOutput
+g $M.world.level.storage.ValueInput 'Or\('
+g $M.world.entity.vehicle.boat.AbstractBoat 'getControllingPassenger|getPassengers|class'
+g $M.world.entity.TamableAnimal 'tame\(|isTame|isOwnedBy|getOwner|tryToTeleport|setOrderedToSit'
+g $M.world.entity.LivingEntity ' (getOwner|travel|isSuppressingBounce|getBlockSpeedFactor|getFrictionInfluencedSpeed)\('
+g $M.world.entity.ai.goal.TemptGoal 'TemptGoal\('
+g $M.world.entity.ai.goal.BreedGoal 'BreedGoal\('
+g $M.world.entity.ai.goal.FollowParentGoal 'FollowParentGoal\('
+g $M.world.entity.ai.goal.PanicGoal 'PanicGoal\('
+g $M.world.entity.ai.goal.RandomSwimmingGoal 'Goal\('
+g $M.world.entity.ai.control.SmoothSwimmingMoveControl 'Control\('
+g $M.world.entity.ai.navigation.AmphibiousPathNavigation 'Navigation\('
+J=$(echo "$CPL" | tr ':' '\n' | while read j; do unzip -l "$j" 2>/dev/null | grep -q 'data/minecraft/worldgen/structure/pillager_outpost.json' && echo $j && break; done)
+echo "##### json $J"
+for f in worldgen/structure/pillager_outpost worldgen/structure/woodland_mansion worldgen/structure_set/woodland_mansions; do echo "== $f"; unzip -p "$J" data/minecraft/$f.json | tr -d ' \n'; echo; done
+unzip -l "$J" | grep -E 'structure/fossil/|textures/item/(evoker_spawn_egg|totem_of_undying|sniffer_egg)' | awk '{print $4}' | tr '\n' ' '; echo
+echo "##### fim"
