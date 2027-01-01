@@ -16,6 +16,9 @@ public class FlecheiroClient implements ClientModInitializer {
         EntityRenderers.register((WritableRegistry) BuiltInClientRegistries.ENTITY_RENDERER, Flecheiro.ENTIDADE, FlechaRenderer::new);
         MenuScreens.register((WritableRegistry) BuiltInClientRegistries.MENU_SCREEN, Flecheiro.MENU, FlecheiroScreen::new);
         EntityRenderers.register((WritableRegistry) BuiltInClientRegistries.ENTITY_RENDERER, io.github.miig1.flecheiro.Iceologer.TIPO, IceologerRenderer::new);
+        EntityRenderers.register((WritableRegistry) BuiltInClientRegistries.ENTITY_RENDERER, io.github.miig1.flecheiro.Extras.PINGUIM, PinguimRenderer::new);
+        net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(PinguimRenderer.ADULTO, PinguimMalhas::adulto);
+        net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(PinguimRenderer.FILHOTE, PinguimMalhas::filhote);
         HudElementRegistry.addLast(Flecheiro.id("tinta"), graphics -> {
             Minecraft mc = Minecraft.getInstance();
             if (mc.player == null) return;

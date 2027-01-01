@@ -3,7 +3,7 @@ def w(p, o):
     os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, 'w').write(json.dumps(o, indent=2, ensure_ascii=False) + '\n')
 RES = 'src/main/resources'
-w(f'{RES}/fabric.mod.json', {"schemaVersion": 1, "id": "flecheiro", "version": "0.5.0", "name": "VanillaLikeUpdate",
+w(f'{RES}/fabric.mod.json', {"schemaVersion": 1, "id": "flecheiro", "version": "0.6.0", "name": "VanillaLikeUpdate",
   "description": "Mesa de flecheiro com pontas, hastes e efeitos.", "environment": "*",
   "entrypoints": {"main": ["io.github.miig1.flecheiro.Flecheiro"], "client": ["io.github.miig1.flecheiro.client.FlecheiroClient"]},
   "mixins": ["flecheiro.mixins.json"],
@@ -39,6 +39,6 @@ for k, lang in enumerate(('pt_br', 'en_us')):
     w(f'{RES}/assets/flecheiro/lang/{lang}.json', d)
 
 import json as _j
-for _l, _n in (('pt_br', {'item.vanillalike.illusioner_spawn_egg': 'Ovo de Ilusionista'}), ('en_us', {'item.vanillalike.illusioner_spawn_egg': 'Illusioner Spawn Egg'})):
+for _l, _n in (('pt_br', {'item.vanillalike.illusioner_spawn_egg': 'Ovo de Ilusionista', 'item.vanillalike.penguin_spawn_egg': 'Ovo de Pinguim', 'entity.vanillalike.penguin': 'Pinguim'}), ('en_us', {'item.vanillalike.illusioner_spawn_egg': 'Illusioner Spawn Egg', 'item.vanillalike.penguin_spawn_egg': 'Penguin Spawn Egg', 'entity.vanillalike.penguin': 'Penguin'})):
     os.makedirs('src/main/resources/assets/vanillalike/lang', exist_ok=True)
     with open('src/main/resources/assets/vanillalike/lang/%s.json' % _l, 'w') as _f: _j.dump(_n, _f, ensure_ascii=False, indent=1)
