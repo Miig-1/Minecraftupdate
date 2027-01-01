@@ -18,7 +18,7 @@ public final class Mansao {
 
     private static String[] madeiras() {
         ResourceKey<Biome> b = BIOMA.get();
-        if (b == Biomes.OLD_GROWTH_BIRCH_FOREST) return new String[] {"oak", "birch"};
+        if (b == Biomes.OLD_GROWTH_BIRCH_FOREST) return new String[] {"birch", "oak"};
         if (b == Biomes.SNOWY_TAIGA) return new String[] {"spruce", "pale_oak"};
         if (b == Biomes.WOODED_BADLANDS) return new String[] {"oak", "dark_oak"};
         return null;
@@ -36,6 +36,8 @@ public final class Mansao {
                     if (antes.isAir()) continue;
                     Identifier id = BuiltInRegistries.BLOCK.getKey(antes.getBlock());
                     String nome = id.getPath(), novo = null;
+                    // nao mexe nas betulas naturais que encostam na mansao
+                    if (nome.equals("birch_log") || nome.equals("birch_leaves")) continue;
                     if (nome.contains("dark_oak")) novo = nome.replace("dark_oak", novas[0]);
                     else if (nome.contains("birch")) novo = nome.replace("birch", novas[1]);
                     if (novo == null || novo.equals(nome)) continue;
