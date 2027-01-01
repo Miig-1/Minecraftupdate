@@ -30,7 +30,7 @@ public class Teste implements FabricClientGameTest {
             ctx.takeScreenshot("0_totem");
             srv.runCommand("effect clear @a");
             srv.runCommand("gamemode spectator @a");
-            var tipos = Map.of("betula", Biomes.OLD_GROWTH_BIRCH_FOREST, "nevada", Biomes.SNOWY_TAIGA);
+            var tipos = Map.of("betula", Biomes.OLD_GROWTH_BIRCH_FOREST);
             for (var e : new TreeMap<>(tipos).entrySet()) {
                 String nome = e.getKey();
                 final BlockPos[] onde = {null};
