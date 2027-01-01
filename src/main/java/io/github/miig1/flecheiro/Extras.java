@@ -1,6 +1,11 @@
 package io.github.miig1.flecheiro;
 
+import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
+import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -24,7 +29,16 @@ public final class Extras {
         return item;
     }
 
+    private static final ResourceKey<EntityType<?>> PINGUIM_KEY = ResourceKey.create(Registries.ENTITY_TYPE, id("penguin"));
+    public static final EntityType<PinguimEntity> PINGUIM = Registry.register(BuiltInRegistries.ENTITY_TYPE, PINGUIM_KEY,
+            EntityType.Builder.<PinguimEntity>of(PinguimEntity::new, MobCategory.CREATURE)
+                    .sized(0.7F, 1.2F).clientTrackingRange(10).build(PINGUIM_KEY));
+
     static void registrar() {
+        FabricDefaultAttributeRegistry.register(PINGUIM, PinguimEntity.atributos());
+        ovo("penguin", PINGUIM);
+        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.FROZEN_RIVER, Biomes.STONY_SHORE, Biomes.FROZEN_OCEAN,
+                Biomes.DEEP_FROZEN_OCEAN), MobCategory.CREATURE, PINGUIM, 12, 2, 4);
         ovo("illusioner", EntityTypes.ILLUSIONER);
     }
 }
