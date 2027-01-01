@@ -20,6 +20,16 @@ public class MansaoMixin {
     @Inject(method = "handleDataMarker", at = @At("HEAD"), cancellable = true)
     private void flecheiro$iceologer(String nome, BlockPos pos, ServerLevelAccessor level, RandomSource random,
                                      BoundingBox caixa, CallbackInfo ci) {
+        // ilusionistas: as vezes um acompanha um vingador, em qualquer mansao
+        if (nome.equals("Warrior") && random.nextInt(5) == 0) {
+            var ilusionista = net.minecraft.world.entity.EntityTypes.ILLUSIONER.create(level.getLevel(), EntitySpawnReason.STRUCTURE);
+            if (ilusionista != null) {
+                ilusionista.setPersistenceRequired();
+                ilusionista.snapTo(pos, 0.0F, 0.0F);
+                ilusionista.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), EntitySpawnReason.STRUCTURE, null);
+                level.addFreshEntityWithPassengers(ilusionista);
+            }
+        }
         if (!nome.equals("Mage") || io.github.miig1.flecheiro.Mansao.BIOMA.get() != Biomes.SNOWY_TAIGA) return;
         IceologerEntity mob = Iceologer.TIPO.create(level.getLevel(), EntitySpawnReason.STRUCTURE);
         if (mob == null) return;
