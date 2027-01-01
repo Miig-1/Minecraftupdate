@@ -24,54 +24,64 @@ public class Teste implements FabricClientGameTest {
             var srv = sp.getServer();
             ctx.waitTicks(100);
             for (String c : new String[] {"time set noon", "gamerule spawn_mobs false", "difficulty normal", "gamemode spectator @a"}) srv.runCommand(c);
-
-            final BlockPos[] onde = {null};
-            // Iceologer em combate
             srv.runCommand("tp @a 0 200 0");
             ctx.waitTicks(100);
-            srv.runCommand("fill -12 180 -12 12 180 12 stone");
-            srv.runCommand("gamemode survival @a");
-            srv.runCommand("tp @a 0 181 0 0 0");
-            srv.runCommand("summon iceologer:iceologer 0 181 10 {PersistenceRequired:1b}");
-            for (int i = 0; i < 6; i++) {
-                ctx.waitTicks(30);
-                if (i % 2 == 0) ctx.takeScreenshot("luta" + i);
-                srv.runOnServer(s -> log("vida=" + s.getPlayerList().getPlayers().get(0).getHealth()));
-            }
-            srv.runCommand("kill @e[type=iceologer:iceologer]");
-            srv.runCommand("gamemode spectator @a");
-
-            // mansao nevada gerada naturalmente
-            srv.runOnServer(s -> {
-                var level = s.overworld();
-                var res = level.getChunkSource().getGenerator().getBiomeSource().createUncachedResolver(level.getChunkSource().randomState());
-                onde[0] = null;
-                int tentativas = 0;
-                for (int r = 0; r < 40000 && onde[0] == null && tentativas < 40; r += 1500)
-                    for (int x = -r; x <= r && onde[0] == null && tentativas < 40; x += 1500)
-                        for (int z = -r; z <= r && onde[0] == null && tentativas < 40; z += 1500) {
-                            if (Math.max(Math.abs(x), Math.abs(z)) != r || !res.getNoiseBiome(x >> 2, 25, z >> 2).is(Biomes.SNOWY_TAIGA)) continue;
-                            tentativas++;
-                            var mh = level.registryAccess().lookupOrThrow(Registries.STRUCTURE).get(ResourceKey.create(Registries.STRUCTURE,
-                                    Identifier.withDefaultNamespace("mansion"))).orElseThrow();
-                            var rr = level.getChunkSource().getGenerator().findNearestMapStructure(level, HolderSet.direct(mh), new BlockPos(x, 64, z), 60, false);
-                            BlockPos m = rr == null ? null : rr.getFirst();
-                            if (m != null && res.getNoiseBiome((m.getX() + 7) >> 2, 20, (m.getZ() + 7) >> 2).is(Biomes.SNOWY_TAIGA)) onde[0] = m;
-                        }
-                log("mansao nevada natural em " + onde[0]);
-            });
-            if (onde[0] != null) {
-                int x = onde[0].getX(), z = onde[0].getZ();
-                srv.runCommand("tp @a " + x + " 140 " + z + " 0 90");
-                srv.runCommand("forceload add " + (x - 104) + " " + (z - 104) + " " + (x + 103) + " " + (z + 103));
-                ctx.waitTicks(900);
+            srv.runCommand("fill -12 180 -12 12 180 12 snow_block");
+            srv.runCommand("gamemode creative @a");
+            // pose parada: adultos de frente e de lado, e filhote
+            srv.runCommand("tp @a 0.5 181 0.5 0 20");
+            srv.runCommand("summon vanillalike:penguin -1.0 181 3.5 {NoAI:1b,Rotation:[180f,0f]}");
+            srv.runCommand("summon vanillalike:penguin 0.6 181 3.5 {NoAI:1b,Rotation:[100f,0f]}");
+            srv.runCommand("summon vanillalike:penguin 2.0 181 3.5 {NoAI:1b,Rotation:[180f,0f],Age:-24000}");
+            ctx.waitTicks(60);
+            ctx.takeScreenshot("pinguim_parado");
+            srv.runCommand("kill @e[type=vanillalike:penguin]");
+            // deslizando no gelo
+            srv.runCommand("fill -12 180 -12 12 180 12 blue_ice");
+            srv.runCommand("tp @a 0.5 182 -2.5 0 25");
+            for (int i = 0; i < 4; i++) srv.runCommand("summon vanillalike:penguin " + (i - 2) + " 181 4");
+            for (int i = 0; i < 10; i++) {
+                ctx.waitTicks(20);
+                int n = i;
                 srv.runOnServer(s -> {
-                    var level = s.overworld();
-                    Map<String, Integer> m = new TreeMap<>();
-                    for (var mob : level.getAllEntities()) if (mob instanceof AbstractIllager)
-                        m.merge(mob.getType().toShortString(), 1, Integer::sum);
-                    log("mansao mobs " + m);
+                    for (var e : s.overworld().getAllEntities()) if (e instanceof io.github.miig1.flecheiro.PinguimEntity p && p.deslizando()) {
+                        log("deslizando no tick " + n);
+                        break;
+                    }
                 });
+                if (i % 3 == 0) ctx.takeScreenshot("gelo" + i);
+            }
+            srv.runCommand("kill @e[type=vanillalike:penguin]");
+            // barco: dominio e empurrao
+            srv.runCommand("gamemode spectator @a");
+            srv.runCommand("tp @a 100 200 100");
+            ctx.waitTicks(100);
+            srv.runCommand("fill 88 178 88 112 178 160 stone");
+            srv.runCommand("fill 88 179 88 112 179 160 water");
+            srv.runCommand("fill 88 180 88 112 190 160 air");
+            ctx.waitTicks(40);
+            srv.runCommand("gamemode survival @a");
+            srv.runCommand("summon oak_boat 100 180 100 {Rotation:[0f,0f]}");
+            srv.runCommand("tp @a 100 181 100 0 20");
+            ctx.waitTicks(10);
+            srv.runCommand("ride @p mount @e[type=oak_boat,limit=1]");
+            ctx.waitTicks(40);
+            srv.runOnServer(s -> log("barco sem pinguim z=" + s.getPlayerList().getPlayers().get(0).getZ()));
+            srv.runCommand("summon vanillalike:penguin 103 180 97");
+            srv.runOnServer(s -> {
+                for (var e : s.overworld().getAllEntities()) if (e instanceof io.github.miig1.flecheiro.PinguimEntity p)
+                    p.tame(s.getPlayerList().getPlayers().get(0));
+            });
+            for (int i = 0; i < 8; i++) {
+                ctx.waitTicks(20);
+                srv.runOnServer(s -> {
+                    var j = s.getPlayerList().getPlayers().get(0);
+                    for (var e : s.overworld().getAllEntities()) if (e instanceof io.github.miig1.flecheiro.PinguimEntity p)
+                        log("barco z=" + j.getZ() + " pinguim dz=" + (p.getZ() - j.getZ()) + " dy=" + (p.getY() - j.getY()) + " empurrando=" + p.empurrando());
+                });
+                if (i == 2 || i == 5) {
+                    ctx.takeScreenshot("barco" + i);
+                }
             }
         }
     }
