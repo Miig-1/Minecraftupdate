@@ -9,7 +9,7 @@ w(f'{RES}/fabric.mod.json', {"schemaVersion": 1, "id": "flecheiro", "version": "
   "mixins": ["flecheiro.mixins.json"],
   "depends": {"fabricloader": ">=0.20.1", "minecraft": "~26.4", "java": ">=25", "fabric-api": "*"}})
 w(f'{RES}/flecheiro.mixins.json', {"required": True, "package": "io.github.miig1.flecheiro.mixin", "compatibilityLevel": "JAVA_25",
-  "mixins": ["MonsterMixin", "SkeletonSpawnMixin", "PiglinSpawnMixin", "MansaoMixin", "FrioMixin"], "client": ["client.PaintMixin"], "injectors": {"defaultRequire": 1}})
+  "mixins": ["MonsterMixin", "SkeletonSpawnMixin", "PiglinSpawnMixin", "MansaoMixin", "InicioMansaoMixin", "MadeiraMansaoMixin", "FrioMixin"], "client": ["client.PaintMixin"], "injectors": {"defaultRequire": 1}})
 w(f'{RES}/data/minecraft/tags/item/arrows.json', {"values": ["flecheiro:flecha"]})
 
 trocas = {2: [('copper', 'minecraft:copper_ingot', 4, 1), ('bambu', 'minecraft:bamboo', 8, 1)],

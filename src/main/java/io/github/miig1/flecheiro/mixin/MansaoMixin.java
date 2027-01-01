@@ -20,7 +20,7 @@ public class MansaoMixin {
     @Inject(method = "handleDataMarker", at = @At("HEAD"), cancellable = true)
     private void flecheiro$iceologer(String nome, BlockPos pos, ServerLevelAccessor level, RandomSource random,
                                      BoundingBox caixa, CallbackInfo ci) {
-        if (!nome.equals("Mage") || !level.getBiome(pos).is(Biomes.SNOWY_TAIGA)) return;
+        if (!nome.equals("Mage") || io.github.miig1.flecheiro.Mansao.BIOMA.get() != Biomes.SNOWY_TAIGA) return;
         IceologerEntity mob = Iceologer.TIPO.create(level.getLevel(), EntitySpawnReason.STRUCTURE);
         if (mob == null) return;
         mob.setPersistenceRequired();
