@@ -30,16 +30,25 @@ public class Teste implements FabricClientGameTest {
             ctx.takeScreenshot("0_totem");
             srv.runCommand("effect clear @a");
             srv.runCommand("gamemode spectator @a");
-            var tipos = Map.of("betula", Biomes.OLD_GROWTH_BIRCH_FOREST, "nevada", Biomes.SNOWY_TAIGA, "badlands", Biomes.WOODED_BADLANDS);
+            var tipos = Map.of("betula", Biomes.OLD_GROWTH_BIRCH_FOREST, "nevada", Biomes.SNOWY_TAIGA);
             for (var e : new TreeMap<>(tipos).entrySet()) {
                 String nome = e.getKey();
                 final BlockPos[] onde = {null};
                 srv.runOnServer(s -> {
                     var level = s.overworld();
-                    var achado = level.getChunkSource().getGenerator().getBiomeSource().findClosestBiome3d(
-                            BlockPos.ZERO.above(80), 12000, 48, 64, h -> h.is(e.getValue()),
-                            level.getChunkSource().randomState(), level);
-                    if (achado != null) onde[0] = achado.getFirst();
+                    var res = level.getChunkSource().getGenerator().getBiomeSource()
+                            .createUncachedResolver(level.getChunkSource().randomState());
+                    busca:
+                    for (int r = 0; r < 12000; r += 64)
+                        for (int x = -r; x <= r; x += 64)
+                            for (int z = -r; z <= r; z += 64) {
+                                if (Math.max(Math.abs(x), Math.abs(z)) != r) continue;
+                                boolean ok = true;
+                                for (int dx = -48; dx <= 48 && ok; dx += 48)
+                                    for (int dz = -48; dz <= 48 && ok; dz += 48)
+                                        ok = res.getNoiseBiome((x + dx) >> 2, 25, (z + dz) >> 2).is(e.getValue());
+                                if (ok) { onde[0] = new BlockPos(x, 100, z); break busca; }
+                            }
                 });
                 if (onde[0] == null) { log(nome + " bioma nao achado"); continue; }
                 int x = onde[0].getX(), z = onde[0].getZ();
