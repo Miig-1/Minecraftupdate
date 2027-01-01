@@ -3,58 +3,78 @@ package teste;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
-import net.minecraft.world.entity.Display;
-import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.entity.monster.illager.AbstractIllager;
+import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.phys.AABB;
-import io.github.miig1.flecheiro.IceologerEntity;
+import java.util.Map;
+import java.util.TreeMap;
 
 public class Teste implements FabricClientGameTest {
     private static void log(String s) { System.out.println("TESTE " + s); }
 
     @Override
     public void runTest(ClientGameTestContext ctx) {
-        try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
+        try (TestSingleplayerContext sp = ctx.worldBuilder().setUseConsistentSettings(false).create()) {
             var srv = sp.getServer();
             ctx.waitTicks(100);
-            for (String c : new String[] {"time set noon", "gamerule spawn_mobs false",
-                    "fill -10 99 -5 10 99 25 minecraft:smooth_stone", "fill -10 100 -5 10 110 25 minecraft:air",
-                    "tp @a 0.5 100 0.5 0 5", "gamemode creative @a",
-                    "summon iceologer:iceologer 0.5 100 4.5 {NoAI:1b,Rotation:[180f,0f]}"}) srv.runCommand(c);
-            ctx.waitTicks(40);
-            ctx.takeScreenshot("1_iceologer");
-            srv.runCommand("tp @a 0.5 100 2.3 0 15");
+            for (String c : new String[] {"time set noon", "gamerule spawn_mobs false", "gamemode survival @a",
+                    "item replace entity @a weapon.offhand with iceologer:totem_congelado", "damage @p 100"}) srv.runCommand(c);
             ctx.waitTicks(10);
-            ctx.takeScreenshot("3_frente");
-            srv.runCommand("tp @e[type=iceologer:iceologer] 0.5 100 4.5 140 0");
-            ctx.waitTicks(30);
-            ctx.takeScreenshot("4_lado");
-            srv.runCommand("kill @e[type=iceologer:iceologer]");
-            ctx.waitTicks(30);
             srv.runOnServer(s -> {
-                for (ItemEntity i : s.overworld().getEntitiesOfClass(ItemEntity.class, new AABB(-10, 99, -5, 10, 105, 25))) log("drop " + i.getItem());
+                var p = s.getPlayerList().getPlayers().get(0);
+                log("totem vida=" + p.getHealth() + " absorcao=" + p.getAbsorptionAmount() + " congela=" + p.canFreeze()
+                        + " mao=" + p.getOffhandItem() + " efeitos=" + p.getActiveEffects());
             });
-            srv.runCommand("kill @e[type=!minecraft:player]");
-            srv.runCommand("gamemode survival @a");
-            srv.runCommand("effect give @a minecraft:resistance infinite 2 true");
-            srv.runCommand("summon iceologer:iceologer 0.5 100 11.5 {Rotation:[180f,0f]}");
-            boolean foto = false;
-            for (int t = 0; t < 40; t++) {
-                ctx.waitTicks(10);
-                final int tt = t;
-                final boolean[] bloco = {false};
+            ctx.takeScreenshot("0_totem");
+            srv.runCommand("effect clear @a");
+            srv.runCommand("gamemode spectator @a");
+            var tipos = Map.of("betula", Biomes.OLD_GROWTH_BIRCH_FOREST, "nevada", Biomes.SNOWY_TAIGA, "badlands", Biomes.WOODED_BADLANDS);
+            for (var e : new TreeMap<>(tipos).entrySet()) {
+                String nome = e.getKey();
+                final BlockPos[] onde = {null};
                 srv.runOnServer(s -> {
-                    var area = new AABB(-20, 95, -20, 20, 120, 40);
-                    var blocos = s.overworld().getEntitiesOfClass(Display.BlockDisplay.class, area);
-                    var ice = s.overworld().getEntitiesOfClass(IceologerEntity.class, area);
-                    var p = s.getPlayerList().getPlayers().get(0);
-                    bloco[0] = !blocos.isEmpty();
-                    log("t=" + (tt * 10) + " vida=" + p.getHealth() + " blocos=" + blocos.size()
-                            + (blocos.isEmpty() ? "" : " yBloco=" + blocos.get(0).getY())
-                            + " iceologers=" + ice.size() + (ice.isEmpty() ? "" : " lancando=" + ice.get(0).isCastingSpell())
-                            + " efeitos=" + p.getActiveEffects().size());
+                    var level = s.overworld();
+                    var achado = level.getChunkSource().getGenerator().getBiomeSource().findClosestBiome3d(
+                            BlockPos.ZERO.above(80), 12000, 48, 64, h -> h.is(e.getValue()),
+                            level.getChunkSource().randomState(), level);
+                    if (achado != null) onde[0] = achado.getFirst();
                 });
-                if (bloco[0] && !foto) { ctx.waitTicks(5); ctx.takeScreenshot("2_ataque"); foto = true; }
+                if (onde[0] == null) { log(nome + " bioma nao achado"); continue; }
+                int x = onde[0].getX(), z = onde[0].getZ();
+                log(nome + " bioma em " + x + " " + z);
+                srv.runCommand("tp @a " + x + " 180 " + z + " 0 90");
+                srv.runCommand("forceload add " + (x - 112) + " " + (z - 112) + " " + (x + 111) + " " + (z + 111));
+                ctx.waitTicks(400);
+                srv.runCommand("place structure minecraft:mansion " + x + " 90 " + z);
+                ctx.waitTicks(100);
+                srv.runOnServer(s -> {
+                    var level = s.overworld();
+                    Map<String, Integer> conta = new TreeMap<>();
+                    var pos = new BlockPos.MutableBlockPos();
+                    int x1 = 9999999, x2 = -9999999, z1 = 9999999, z2 = -9999999, y2 = 0;
+                    for (int bx = x - 100; bx <= x + 100; bx++)
+                        for (int bz = z - 100; bz <= z + 100; bz++)
+                            for (int y = 60; y < 150; y++) {
+                                String n = BuiltInRegistries.BLOCK.getKey(level.getBlockState(pos.set(bx, y, bz)).getBlock()).getPath();
+                                if (n.endsWith("planks") || n.equals("cobblestone") || n.startsWith("stripped")) {
+                                    conta.merge(n, 1, Integer::sum);
+                                    x1 = Math.min(x1, bx); x2 = Math.max(x2, bx); z1 = Math.min(z1, bz); z2 = Math.max(z2, bz); y2 = Math.max(y2, y);
+                                }
+                            }
+                    log(nome + " blocos " + conta + " x=" + x1 + ".." + x2 + " z=" + z1 + ".." + z2 + " topo=" + y2);
+                    var mobs = level.getEntitiesOfClass(AbstractIllager.class, new AABB(x - 100, 50, z - 100, x + 100, 160, z + 100));
+                    Map<String, Integer> m = new TreeMap<>();
+                    for (var mob : mobs) m.merge(mob.getType().toShortString(), 1, Integer::sum);
+                    log(nome + " mobs " + m);
+                    onde[0] = new BlockPos((x1 + x2) / 2, y2, (z1 + z2) / 2);
+                });
+                var c = onde[0];
+                srv.runCommand("tp @a " + (c.getX() - 45) + " " + (c.getY() + 12) + " " + (c.getZ() - 45) + " -45 28");
+                ctx.waitTicks(200);
+                ctx.takeScreenshot("mansao_" + nome);
+                srv.runCommand("forceload remove all");
             }
         }
     }
