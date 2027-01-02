@@ -71,12 +71,12 @@ public class IceologerEntity extends SpellcasterIllager {
         comando(nivel, new Vec3(x, p.getY(), z), "function iceologer:espinho {atraso:" + atraso + "}");
     }
 
-    /** Como as presas do evoker: fila de espinhos ate o alvo, ou dois aneis quando ele chega perto. */
+    /** Dois aneis de pingentes de gelo quando o alvo chega perto. */
     private class EspinhosGoal extends SpellcasterUseSpellGoal {
         @Override
         public boolean canUse() {
             LivingEntity alvo = getTarget();
-            return super.canUse() && alvo != null && distanceToSqr(alvo) <= 16 * 16;
+            return super.canUse() && alvo != null && distanceToSqr(alvo) <= 5 * 5;
         }
 
         @Override
@@ -85,20 +85,13 @@ public class IceologerEntity extends SpellcasterIllager {
             LivingEntity alvo = getTarget();
             if (alvo == null) return;
             double y = Math.max(alvo.getY(), getY());
-            if (distanceToSqr(alvo) < 5 * 5) {
-                for (int i = 0; i < 7; i++) {
-                    double a = i * Math.PI * 2 / 7;
-                    espinho(nivel, getX() + Math.cos(a) * 1.7, y, getZ() + Math.sin(a) * 1.7, 0);
-                }
-                for (int i = 0; i < 12; i++) {
-                    double a = i * Math.PI * 2 / 12;
-                    espinho(nivel, getX() + Math.cos(a) * 3.3, y, getZ() + Math.sin(a) * 3.3, 6);
-                }
-            } else {
-                double a = Math.atan2(alvo.getZ() - getZ(), alvo.getX() - getX());
-                for (int i = 0; i < 14; i++) {
-                    espinho(nivel, getX() + Math.cos(a) * 1.25 * (i + 1), y, getZ() + Math.sin(a) * 1.25 * (i + 1), i);
-                }
+            for (int i = 0; i < 7; i++) {
+                double a = i * Math.PI * 2 / 7;
+                espinho(nivel, getX() + Math.cos(a) * 1.7, y, getZ() + Math.sin(a) * 1.7, 0);
+            }
+            for (int i = 0; i < 12; i++) {
+                double a = i * Math.PI * 2 / 12;
+                espinho(nivel, getX() + Math.cos(a) * 3.3, y, getZ() + Math.sin(a) * 3.3, 6);
             }
         }
 

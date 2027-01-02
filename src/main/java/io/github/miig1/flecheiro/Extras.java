@@ -72,7 +72,18 @@ public final class Extras {
                         ClearAllStatusEffectsConsumeEffect.INSTANCE, new ApplyStatusEffectsConsumeEffect(List.of(efeitos)))))));
     }
 
+    /** Blocos so visuais (usados em block_display pelo Iceologer). */
+    private static void bloco(String nome) {
+        ResourceKey<net.minecraft.world.level.block.Block> chave = ResourceKey.create(Registries.BLOCK, id(nome));
+        Registry.register(BuiltInRegistries.BLOCK, chave, new net.minecraft.world.level.block.Block(
+                net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().setId(chave).noCollision().noOcclusion().noLootTable()));
+    }
+
     static void registrar() {
+        bloco("gelo_nevado");
+        bloco("pingente_base");
+        bloco("pingente_ponta");
+        Ilusoes.registrar();
         FabricDefaultAttributeRegistry.register(GEOMANTE, ConjuradorEntity.atributos());
         FabricDefaultAttributeRegistry.register(ENCANTADOR, ConjuradorEntity.atributos());
         ovo("geomancer", GEOMANTE);

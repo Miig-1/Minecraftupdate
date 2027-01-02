@@ -13,3 +13,6 @@ src/main/resources/data/vanillalike/tags/
 src/main/resources/assets/vanillalike/textures/item/totem_*
 src/main/resources/assets/vanillalike/models/item/totem_*
 src/main/resources/assets/vanillalike/items/totem_*
+src/main/resources/assets/vanillalike/textures/block/
+src/main/resources/assets/vanillalike/models/block/
+src/main/resources/assets/vanillalike/blockstates/
