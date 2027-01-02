@@ -82,7 +82,7 @@ public final class Extras {
     private static final ResourceKey<EntityType<?>> URSO_KEY = ResourceKey.create(Registries.ENTITY_TYPE, id("polar_mount"));
     public static final EntityType<UrsoEntity> URSO = Registry.register(BuiltInRegistries.ENTITY_TYPE, URSO_KEY,
             EntityType.Builder.<UrsoEntity>of(UrsoEntity::new, MobCategory.CREATURE)
-                    .sized(1.4F, 1.4F).immuneTo(net.minecraft.world.level.block.Blocks.POWDER_SNOW).clientTrackingRange(10).build(URSO_KEY));
+                    .sized(1.4F, 1.4F).clientTrackingRange(10).build(URSO_KEY));
 
     private static final ResourceKey<Item> VARA_KEY = ResourceKey.create(Registries.ITEM, id("cod_on_a_stick"));
     public static final Item VARA_BACALHAU = Registry.register(BuiltInRegistries.ITEM, VARA_KEY,

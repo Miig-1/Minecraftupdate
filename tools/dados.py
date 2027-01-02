@@ -56,7 +56,7 @@ for _p, _d in (
         ('data/vanillalike/loot_table/entities/polar_mount', {"type": "minecraft:entity", "pools": [{"rolls": 1, "entries": [
             {"type": "minecraft:item", "name": "minecraft:cod", "weight": 3}, {"type": "minecraft:item", "name": "minecraft:salmon"}]}]}),
         ('data/minecraft/tags/entity_type/can_equip_saddle', {"values": ["vanillalike:polar_mount"]}),
-        ('data/minecraft/tags/entity_type/freeze_immune_entity_types', {"values": ["vanillalike:polar_mount", "vanillalike:penguin"]})):
+        ('data/minecraft/tags/entity_type/freeze_immune_entity_types', {"values": ["iceologer:iceologer", "vanillalike:polar_mount", "vanillalike:penguin"]})):
     os.makedirs(os.path.dirname('src/main/resources/' + _p), exist_ok=True)
     with open('src/main/resources/' + _p + '.json', 'w') as _f:
         _j.dump(_d, _f, indent=1)
