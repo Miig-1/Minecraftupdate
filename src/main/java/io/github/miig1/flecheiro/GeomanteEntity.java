@@ -25,7 +25,7 @@ public class GeomanteEntity extends ConjuradorEntity {
     private void coluna(ServerLevel nivel, double x, double y, double z) {
         BlockPos p = BlockPos.containing(x, y, z);
         for (int i = 0; i < 4 && nivel.getBlockState(p.below()).isAir(); i++) p = p.below();
-        for (int i = 0; i < 3 && nivel.getBlockState(p).blocksMotion(); i++) p = p.above();
+        for (int i = 0; i < 3 && !nivel.getBlockState(p).canBeReplaced(); i++) p = p.above();
         ColunaEntity c = Extras.COLUNA.create(nivel, EntitySpawnReason.MOB_SUMMONED);
         if (c == null) return;
         c.snapTo(x, p.getY(), z, 0.0F, 0.0F);

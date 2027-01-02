@@ -64,13 +64,13 @@ public class ColunaRenderer extends EntityRenderer<ColunaEntity, ColunaRenderer.
         pose.scale(-1.0F, -1.0F, 1.0F);
         pose.translate(0.0, -1.5, 0.0);
         var textura = Extras.id(e.explosiva ? "textures/entity/column_explosive.png" : "textures/entity/column.png");
-        coletor.submitModel(modelo, e, pose, RenderTypes.entityCutout(textura), e.lightCoords, OverlayTexture.NO_OVERLAY, e.outlineColor, null);
+        coletor.submitModel(modelo, e, pose, RenderTypes.entityCutout(textura), e.lightCoords, OverlayTexture.NO_OVERLAY, e.outlineColor);
         // pisca cada vez mais rapido, do vermelho ao amarelo
         float ritmo = e.idade < 24 ? 4 : 2;
         if (e.explosiva && e.idade > 6 && (int) (e.idade / ritmo) % 2 == 0) {
             int nivel = e.idade < 18 ? 0 : e.idade < 30 ? 1 : 2;
             coletor.submitModel(modelo, e, pose, RenderTypes.entityTranslucentEmissive(Extras.id("textures/entity/column_glow" + nivel + ".png")),
-                    e.lightCoords, OverlayTexture.NO_OVERLAY, e.outlineColor, null);
+                    e.lightCoords, OverlayTexture.NO_OVERLAY, e.outlineColor);
         }
         pose.popPose();
         super.submit(e, pose, coletor, camera);
