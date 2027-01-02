@@ -3,7 +3,7 @@ def w(p, o):
     os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, 'w').write(json.dumps(o, indent=2, ensure_ascii=False) + '\n')
 RES = 'src/main/resources'
-w(f'{RES}/fabric.mod.json', {"schemaVersion": 1, "id": "flecheiro", "version": "0.12.1", "name": "VanillaLikeUpdate",
+w(f'{RES}/fabric.mod.json', {"schemaVersion": 1, "id": "flecheiro", "version": "0.12.2", "name": "VanillaLikeUpdate",
   "description": "Mesa de flecheiro com pontas, hastes e efeitos.", "environment": "*",
   "entrypoints": {"main": ["io.github.miig1.flecheiro.Flecheiro"], "client": ["io.github.miig1.flecheiro.client.FlecheiroClient"]},
   "mixins": ["flecheiro.mixins.json"],

@@ -72,6 +72,10 @@ for x0 in (31, 48):
             k = 5 - int(d > 4) - int(d > 6) * 2 + _rnd.choice((-1, 0, 0))
             if (x + y) % 2 == 0: k -= 1
             ponto(x0 + x, 48 + y, PALHA[max(0, min(5, k))])
+# bordas da aba (espessura 1): sem isto as duas faces pareciam dois chapeus
+for k in range(16):
+    for x, y in ((31 + k, 47), (47 + k, 47), (30, 48 + k), (47, 48 + k)):
+        ponto(x, y, PALHA[2 + k % 2])
 for pasta in ('villager', 'zombie_villager'):
     os.makedirs(f'{V}/textures/entity/{pasta}/profession', exist_ok=True)
     roupa.save(f'{V}/textures/entity/{pasta}/profession/beekeeper.png')
