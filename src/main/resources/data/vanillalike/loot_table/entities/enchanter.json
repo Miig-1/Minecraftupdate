@@ -16,12 +16,10 @@
     {
      "type": "minecraft:item",
      "name": "minecraft:book",
-     "functions": [
-      {
-       "function": "minecraft:enchant_randomly",
-       "options": "#minecraft:tradeable"
-      }
-     ]
+     "modifier": {
+      "type": "minecraft:enchant_randomly",
+      "options": "#minecraft:tradeable"
+     }
     }
    ]
   }
