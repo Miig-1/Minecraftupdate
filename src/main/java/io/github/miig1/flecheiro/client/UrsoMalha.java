@@ -37,7 +37,7 @@ public final class UrsoMalha {
                 .texOffs(88, 43).addBox(-4.0F, 2.6F, -4.0F, 8.0F, 2.0F, 1.0F, new CubeDeformation(0.0F, -0.2F, 0.0F))
                 .texOffs(106, 43).addBox(-1.0F, 3.3F, -9.0F, 2.0F, 1.0F, 1.0F, new CubeDeformation(0.0F, 0.1F, 0.0F))
                 .texOffs(0, 58).addBox(-4.0F, 3.6F, 3.0F, 8.0F, 1.0F, 6.0F, new CubeDeformation(0.0F, 0.2F, 0.0F))
-                .texOffs(28, 58).addBox(-4.0F, 1.6F, 8.0F, 8.0F, 2.0F, 1.0F, new CubeDeformation(0.0F, -0.2F, 0.0F))
+                .texOffs(88, 43).addBox(-4.0F, 1.6F, 8.0F, 8.0F, 2.0F, 1.0F, new CubeDeformation(0.0F, -0.2F, 0.0F))
                 .texOffs(106, 43).addBox(-1.0F, 2.3F, 3.0F, 2.0F, 1.0F, 1.0F, new CubeDeformation(0.0F, 0.1F, 0.0F)),
                 PartPose.offsetAndRotation(0.0F,0.0F,0.0F, 0.0F,0.0F,0.0F));
         return LayerDefinition.create(malha, 128, 128);
