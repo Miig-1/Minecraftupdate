@@ -45,7 +45,7 @@ for _l, _n in (('pt_br', {'item.vanillalike.illusioner_spawn_egg': 'Ovo de Ilusi
 
 for _n, _itens in (('geomancer', [{"type": "minecraft:item", "name": "vanillalike:totem_desenterrado"}]),
                    ('enchanter', [{"type": "minecraft:item", "name": "vanillalike:totem_encantado"},
-                                  {"type": "minecraft:item", "name": "minecraft:book", "functions": [{"function": "minecraft:enchant_randomly", "options": "#minecraft:tradeable"}]}])):
+                                  {"type": "minecraft:item", "name": "minecraft:book", "modifier": {"type": "minecraft:enchant_randomly", "options": "#minecraft:tradeable"}}])):
     os.makedirs('src/main/resources/data/vanillalike/loot_table/entities', exist_ok=True)
     with open('src/main/resources/data/vanillalike/loot_table/entities/%s.json' % _n, 'w') as _f:
         _j.dump({"type": "minecraft:entity", "pools": [{"rolls": 1, "entries": [_i]} for _i in _itens]}, _f, indent=1)
