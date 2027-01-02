@@ -109,7 +109,7 @@ public class UrsoEntity extends Animal implements ItemSteerable {
     @Override
     protected Vec3 getPassengerAttachmentPoint(Entity quem, EntityDimensions dim, float escala) {
         boolean atras = getPassengers().indexOf(quem) == 1;
-        return new Vec3(0.0, 1.28 * escala, (atras ? -0.44 : 0.36) * escala).yRot(-getYRot() * ((float) Math.PI / 180.0F));
+        return new Vec3(0.0, 1.42 * escala, (atras ? -0.48 : 0.42) * escala).yRot(-getYRot() * ((float) Math.PI / 180.0F));
     }
 
     @Override
