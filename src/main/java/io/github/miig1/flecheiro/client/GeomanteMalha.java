@@ -33,7 +33,7 @@ public final class GeomanteMalha {
                 .texOffs(16, 18).addBox(-5.5F, -11.9F, -3.5F, 2.0F, 2.0F, 2.0F, new CubeDeformation(-0.1F, -0.1F, -0.1F)),
                 PartPose.offsetAndRotation(0.0F,12.0F,0.0F, 0.524F,0.0F,0.0F));
         PartDefinition saia = root.addOrReplaceChild("saia", CubeListBuilder.create()
-                .texOffs(24, 18).addBox(-4.0F, 0.0F, -3.0F, 8.0F, 8.0F, 6.0F, new CubeDeformation(0.4F, 0.4F, 0.4F)),
+                .texOffs(24, 18).addBox(-4.0F, -1.0F, -3.0F, 8.0F, 9.0F, 6.0F, new CubeDeformation(0.4F, 0.4F, 0.4F)),
                 PartPose.offsetAndRotation(0.0F,12.0F,0.0F, 0.14F,0.0F,0.0F));
         PartDefinition cabeca = root.addOrReplaceChild("cabeca", CubeListBuilder.create()
                 .texOffs(52, 18).addBox(-4.0F, -10.0F, -4.0F, 8.0F, 10.0F, 8.0F, new CubeDeformation(0.0F, 0.0F, 0.0F))
