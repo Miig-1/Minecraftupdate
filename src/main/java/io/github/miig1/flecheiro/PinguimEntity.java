@@ -170,6 +170,12 @@ public class PinguimEntity extends TamableAnimal {
         double rapidez = v.horizontalDistance();
         boolean desliza = gelo && (!getNavigation().isDone() || (deslizando() && rapidez > 0.04));
         entityData.set(DESLIZANDO, desliza);
+        if ((desliza || isInWater()) && !empurrando() && v.horizontalDistance() > 0.02) {
+            float rumo = (float) Math.toDegrees(Math.atan2(v.z, v.x)) - 90.0F;
+            setYRot(rumo);
+            yBodyRot = rumo;
+            yHeadRot = rumo;
+        }
         if (desliza && !getNavigation().isDone() && rapidez > 0.01 && rapidez < 0.3) {
             setDeltaMovement(v.x * 1.25, v.y, v.z * 1.25);
         }

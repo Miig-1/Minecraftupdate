@@ -6,15 +6,7 @@ import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.biome.Biomes;
-import java.util.List;
 import net.minecraft.core.Registry;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.item.Rarity;
-import net.minecraft.world.item.component.DeathProtection;
-import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
-import net.minecraft.world.item.consume_effects.ClearAllStatusEffectsConsumeEffect;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -50,26 +42,10 @@ public final class Extras {
             EntityType.Builder.<ColunaEntity>of(ColunaEntity::new, MobCategory.MISC)
                     .sized(0.875F, 3.125F).noSave().clientTrackingRange(8).build(COLUNA_KEY));
 
-    public static final Item TOTEM_DESENTERRADO = totem("totem_desenterrado",
-            new MobEffectInstance(MobEffects.ABSORPTION, 100, 1),
-            new MobEffectInstance(MobEffects.HASTE, 800, 1),
-            new MobEffectInstance(MobEffects.SPEED, 800, 1));
-    public static final Item TOTEM_ENCANTADO = totem("totem_encantado",
-            new MobEffectInstance(MobEffects.ABSORPTION, 100, 1),
-            new MobEffectInstance(MobEffects.LEVITATION, 60, 0),
-            new MobEffectInstance(MobEffects.REGENERATION, 900, 1));
-
     private static <T extends ConjuradorEntity> EntityType<T> conjurador(String nome, EntityType.EntityFactory<T> fabrica) {
         ResourceKey<EntityType<?>> chave = ResourceKey.create(Registries.ENTITY_TYPE, id(nome));
         return Registry.register(BuiltInRegistries.ENTITY_TYPE, chave, EntityType.Builder.<T>of(fabrica, MobCategory.MONSTER)
                 .sized(0.6F, 1.95F).passengerAttachments(2.0F).ridingOffset(-0.6F).clientTrackingRange(8).build(chave));
-    }
-
-    private static Item totem(String nome, MobEffectInstance... efeitos) {
-        ResourceKey<Item> chave = ResourceKey.create(Registries.ITEM, id(nome));
-        return Registry.register(BuiltInRegistries.ITEM, chave, new Item(new Item.Properties().setId(chave).stacksTo(1)
-                .rarity(Rarity.UNCOMMON).component(DataComponents.DEATH_PROTECTION, new DeathProtection(List.of(
-                        ClearAllStatusEffectsConsumeEffect.INSTANCE, new ApplyStatusEffectsConsumeEffect(List.of(efeitos)))))));
     }
 
     /** Blocos so visuais (usados em block_display pelo Iceologer). */
@@ -100,10 +76,6 @@ public final class Extras {
         FabricDefaultAttributeRegistry.register(ENCANTADOR, ConjuradorEntity.atributos());
         ovo("geomancer", GEOMANTE);
         ovo("enchanter", ENCANTADOR);
-        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT).register(tab -> {
-            tab.accept(TOTEM_DESENTERRADO);
-            tab.accept(TOTEM_ENCANTADO);
-        });
         FabricDefaultAttributeRegistry.register(PINGUIM, PinguimEntity.atributos());
         ovo("penguin", PINGUIM);
         BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.FROZEN_RIVER, Biomes.STONY_SHORE, Biomes.FROZEN_OCEAN,

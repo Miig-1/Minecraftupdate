@@ -133,6 +133,13 @@ public class PinguimRenderer extends MobRenderer<PinguimEntity, PinguimRenderer.
         super.extractRenderState(pinguim, estado, parcial);
         estado.deslizando = pinguim.deslizando();
         estado.empurrando = pinguim.empurrando();
+        if (!estado.empurrando && (estado.deslizando || pinguim.isInWater())) {
+            double dx = pinguim.getX() - pinguim.xo, dz = pinguim.getZ() - pinguim.zo;
+            if (dx * dx + dz * dz > 0.0004) {
+                estado.bodyRot = (float) Math.toDegrees(Math.atan2(dz, dx)) - 90.0F;
+                estado.yRot = 0;
+            }
+        }
         if (estado.empurrando) {
             // o barco anda no computador de quem pilota; o pinguim e desenhado colado nele
             for (var barco : pinguim.level().getEntitiesOfClass(net.minecraft.world.entity.vehicle.boat.AbstractBoat.class,

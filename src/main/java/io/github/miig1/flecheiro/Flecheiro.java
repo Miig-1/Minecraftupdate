@@ -84,5 +84,6 @@ public class Flecheiro implements ModInitializer {
         Iceologer.registrar();
         Extras.registrar();
         Apicultor.registrar();
+        Reliquias.registrar();
     }
 }

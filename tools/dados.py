@@ -3,7 +3,7 @@ def w(p, o):
     os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, 'w').write(json.dumps(o, indent=2, ensure_ascii=False) + '\n')
 RES = 'src/main/resources'
-w(f'{RES}/fabric.mod.json', {"schemaVersion": 1, "id": "flecheiro", "version": "0.10.0", "name": "VanillaLikeUpdate",
+w(f'{RES}/fabric.mod.json', {"schemaVersion": 1, "id": "flecheiro", "version": "0.11.0", "name": "VanillaLikeUpdate",
   "description": "Mesa de flecheiro com pontas, hastes e efeitos.", "environment": "*",
   "entrypoints": {"main": ["io.github.miig1.flecheiro.Flecheiro"], "client": ["io.github.miig1.flecheiro.client.FlecheiroClient"]},
   "mixins": ["flecheiro.mixins.json"],
@@ -39,12 +39,12 @@ for k, lang in enumerate(('pt_br', 'en_us')):
     w(f'{RES}/assets/flecheiro/lang/{lang}.json', d)
 
 import json as _j
-for _l, _n in (('pt_br', {'item.vanillalike.illusioner_spawn_egg': 'Ovo de Ilusionista', 'item.vanillalike.penguin_spawn_egg': 'Ovo de Pinguim', 'entity.vanillalike.penguin': 'Pinguim', 'item.vanillalike.geomancer_spawn_egg': 'Ovo de Geomante', 'item.vanillalike.enchanter_spawn_egg': 'Ovo de Enchanter', 'entity.vanillalike.geomancer': 'Geomante', 'entity.vanillalike.polar_mount': 'Urso Polar de Montaria', 'item.vanillalike.polar_mount_spawn_egg': 'Ovo de Jóquei de Urso Polar', 'item.vanillalike.cod_on_a_stick': 'Vara com Bacalhau', 'entity.vanillalike.enchanter': 'Enchanter', 'entity.vanillalike.column': 'Coluna de Pedra', 'item.vanillalike.totem_desenterrado': 'Totem Desenterrado', 'item.vanillalike.totem_encantado': 'Totem Encantado'}), ('en_us', {'item.vanillalike.illusioner_spawn_egg': 'Illusioner Spawn Egg', 'item.vanillalike.penguin_spawn_egg': 'Penguin Spawn Egg', 'entity.vanillalike.penguin': 'Penguin', 'item.vanillalike.geomancer_spawn_egg': 'Geomancer Spawn Egg', 'item.vanillalike.enchanter_spawn_egg': 'Enchanter Spawn Egg', 'entity.vanillalike.geomancer': 'Geomancer', 'entity.vanillalike.polar_mount': 'Polar Bear Mount', 'item.vanillalike.polar_mount_spawn_egg': 'Polar Bear Jockey Spawn Egg', 'item.vanillalike.cod_on_a_stick': 'Cod on a Stick', 'entity.vanillalike.enchanter': 'Enchanter', 'entity.vanillalike.column': 'Stone Column', 'item.vanillalike.totem_desenterrado': 'Unearthed Totem', 'item.vanillalike.totem_encantado': 'Enchanted Totem'})):
+for _l, _n in (('pt_br', {'item.vanillalike.illusioner_spawn_egg': 'Ovo de Ilusionista', 'item.vanillalike.penguin_spawn_egg': 'Ovo de Pinguim', 'entity.vanillalike.penguin': 'Pinguim', 'item.vanillalike.geomancer_spawn_egg': 'Ovo de Geomante', 'item.vanillalike.enchanter_spawn_egg': 'Ovo de Enchanter', 'entity.vanillalike.geomancer': 'Geomante', 'entity.vanillalike.polar_mount': 'Urso Polar de Montaria', 'item.vanillalike.polar_mount_spawn_egg': 'Ovo de Jóquei de Urso Polar', 'item.vanillalike.cod_on_a_stick': 'Vara com Bacalhau', 'entity.vanillalike.enchanter': 'Enchanter', 'entity.vanillalike.column': 'Coluna de Pedra', 'item.vanillalike.magnetic_stone': 'Pedra Magnética', 'item.vanillalike.blessing_book': 'Livro de Bênçãos', 'item.vanillalike.winter_gem': 'Gema do Inverno'}), ('en_us', {'item.vanillalike.illusioner_spawn_egg': 'Illusioner Spawn Egg', 'item.vanillalike.penguin_spawn_egg': 'Penguin Spawn Egg', 'entity.vanillalike.penguin': 'Penguin', 'item.vanillalike.geomancer_spawn_egg': 'Geomancer Spawn Egg', 'item.vanillalike.enchanter_spawn_egg': 'Enchanter Spawn Egg', 'entity.vanillalike.geomancer': 'Geomancer', 'entity.vanillalike.polar_mount': 'Polar Bear Mount', 'item.vanillalike.polar_mount_spawn_egg': 'Polar Bear Jockey Spawn Egg', 'item.vanillalike.cod_on_a_stick': 'Cod on a Stick', 'entity.vanillalike.enchanter': 'Enchanter', 'entity.vanillalike.column': 'Stone Column', 'item.vanillalike.magnetic_stone': 'Magnetic Stone', 'item.vanillalike.blessing_book': 'Book of Blessings', 'item.vanillalike.winter_gem': 'Winter Gem'})):
     os.makedirs('src/main/resources/assets/vanillalike/lang', exist_ok=True)
     with open('src/main/resources/assets/vanillalike/lang/%s.json' % _l, 'w') as _f: _j.dump(_n, _f, ensure_ascii=False, indent=1)
 
-for _n, _itens in (('geomancer', [{"type": "minecraft:item", "name": "vanillalike:totem_desenterrado"}]),
-                   ('enchanter', [{"type": "minecraft:item", "name": "vanillalike:totem_encantado"},
+for _n, _itens in (('geomancer', [{"type": "minecraft:item", "name": "vanillalike:magnetic_stone"}]),
+                   ('enchanter', [{"type": "minecraft:item", "name": "vanillalike:blessing_book"},
                                   {"type": "minecraft:item", "name": "minecraft:book", "modifier": {"type": "minecraft:enchant_randomly", "options": "#minecraft:tradeable"}}])):
     os.makedirs('src/main/resources/data/vanillalike/loot_table/entities', exist_ok=True)
     with open('src/main/resources/data/vanillalike/loot_table/entities/%s.json' % _n, 'w') as _f:

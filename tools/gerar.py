@@ -109,21 +109,6 @@ ic.save('src/main/resources/assets/iceologer/textures/mob_effect/resistencia_fri
 exec(open('tools/ovos.py').read())
 exec(open('tools/gelo.py').read())
 
-# totens novos: o totem do jogo repintado; os olhos verdes ganham outra cor
-base = abrir('assets/minecraft/textures/item/totem_of_undying.png')
-for n, corpo, olhos in (('totem_desenterrado', [(45, 28, 16), (95, 62, 36), (140, 98, 60), (190, 150, 105)], (220, 35, 25)),
-                        ('totem_encantado', [(55, 6, 22), (120, 16, 48), (170, 32, 68), (235, 120, 140)], (130, 215, 255))):
-    img = repintar(base, corpo)
-    for y in range(base.height):
-        for x in range(base.width):
-            c = base.getpixel((x, y))
-            if c[3] and c[1] > c[0] * 1.15 and c[1] > c[2] * 1.1:
-                f = .6 + .4 * c[1] / 255
-                img.putpixel((x, y), tuple(int(v * f) for v in olhos) + (c[3],))
-    os.makedirs(A + '/textures/item', exist_ok=True)
-    img.save(f'{A}/textures/item/{n}.png')
-    salvar(f'{A}/models/item/{n}.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'vanillalike:item/{n}'}})
-    salvar(f'{A}/items/{n}.json', {'model': {'type': 'minecraft:model', 'model': f'vanillalike:item/{n}'}})
-
 exec(open('tools/fossil.py').read())
 exec(open('tools/apicultor.py').read())
+exec(open('tools/reliquias.py').read())
