@@ -23,19 +23,11 @@ public class Teste implements FabricClientGameTest {
         try (TestSingleplayerContext sp = ctx.worldBuilder().setUseConsistentSettings(false).create()) {
             var srv = sp.getServer();
             ctx.waitTicks(100);
-            srv.runCommand("tp @a 0 200 0");
-            ctx.waitTicks(100);
-            srv.runCommand("fill -4 180 -4 4 180 4 stone");
-            srv.runCommand("gamemode creative @a");
-            srv.runCommand("tp @a 0.5 181 -3");
-            srv.runCommand("summon vanillalike:enchanter 0.5 181 2 {NoAI:1b}");
+            srv.runCommand("gamemode survival @a");
+            String[] eggs = {"evoker", "vindicator", "pillager", "witch", "villager", "chicken", "parrot", "goat", "frog"};
+            for (int i = 0; i < eggs.length; i++) srv.runCommand("item replace entity @a hotbar." + i + " with " + eggs[i] + "_spawn_egg");
             ctx.waitTicks(20);
-            srv.runCommand("kill @e[type=vanillalike:enchanter]");
-            ctx.waitTicks(5);
-            srv.runOnServer(s -> {
-                for (var e : s.overworld().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new AABB(-20, 170, -20, 20, 200, 20)))
-                    log("drop " + e.getItem() + " " + e.getItem().getComponents().get(net.minecraft.core.component.DataComponents.STORED_ENCHANTMENTS));
-            });
+            ctx.takeScreenshot("ovos");
         }
     }
 }
