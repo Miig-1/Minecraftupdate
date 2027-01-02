@@ -44,23 +44,39 @@ public class Teste implements FabricClientGameTest {
             srv.runCommand("fill -30 180 -30 30 180 30 smooth_stone");
             srv.runCommand("kill @e[type=!player]");
             srv.runCommand("gamemode creative @a");
-            // geomante de frente, lado e costas
-            srv.runCommand("tp @a 0.5 181 0.5 0 15");
+            // geomante de varios angulos, parado
+            srv.runCommand("tp @a 0.5 181 0.5 0 25");
             srv.runCommand("summon vanillalike:geomancer 0.5 181 3 {NoAI:1b,Rotation:[180f,0f]}");
-            ctx.waitTicks(30);
+            ctx.waitTicks(40);
             ctx.takeScreenshot("geo_frente");
-            srv.runCommand("tp @e[type=vanillalike:geomancer] 0.5 181 3 90 0");
-            ctx.waitTicks(20);
-            ctx.takeScreenshot("geo_lado");
-            srv.runCommand("tp @e[type=vanillalike:geomancer] 0.5 181 3 0 0");
-            ctx.waitTicks(20);
-            ctx.takeScreenshot("geo_costas");
+            for (int ang : new int[] {90, 0, 225}) {
+                srv.runCommand("tp @e[type=vanillalike:geomancer] 0.5 181 3 " + ang + " 0");
+                ctx.waitTicks(20);
+                ctx.takeScreenshot("geo_" + ang);
+            }
             srv.runCommand("kill @e[type=!player]");
             ctx.waitTicks(30);
-            srv.runCommand("summon vanillalike:polar_mount 0.5 181 3.5 {NoAI:1b,Rotation:[90f,0f]}");
-            srv.runCommand("tp @a 3 181 1 40 20");
-            ctx.waitTicks(30);
-            ctx.takeScreenshot("urso_diagonal");
+            // itens novos na mao
+            srv.runCommand("item replace entity @a hotbar.0 with vanillalike:magnetic_stone");
+            srv.runCommand("item replace entity @a hotbar.1 with vanillalike:winter_gem");
+            ctx.waitTicks(20);
+            ctx.takeScreenshot("itens");
+            // aldeao desempregado pega a colmeia do jogo (colocada agora)
+            srv.runCommand("fill -6 181 12 6 182 12 glass");
+            srv.runCommand("time set 2000");
+            srv.runCommand("setblock 0 181 6 beehive[facing=north]");
+            srv.runCommand("summon villager 3 181 6 {VillagerData:{profession:'minecraft:none',level:1,type:'minecraft:plains'}}");
+            ctx.waitTicks(200);
+            srv.runOnServer(s -> {
+                for (var e : todos(s, "villager")) {
+                    var v = (net.minecraft.world.entity.npc.villager.Villager) e;
+                    log("profissao=" + v.getVillagerData().profession().getRegisteredName());
+                    for (var o : v.getOffers()) log("troca " + o.getBaseCostA() + " -> " + o.getResult());
+                }
+            });
+            srv.runCommand("tp @a 0.5 182 2 0 20");
+            ctx.waitTicks(20);
+            ctx.takeScreenshot("apicultor");
         }
     }
 }
