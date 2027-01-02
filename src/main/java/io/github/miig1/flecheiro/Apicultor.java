@@ -19,7 +19,7 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.trading.TradeSet;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Profissao de aldeao apicultor e a sua bancada, a colmeia artificial. */
@@ -27,7 +27,7 @@ public final class Apicultor {
     static void registrar() {
         ResourceKey<Block> chaveBloco = ResourceKey.create(Registries.BLOCK, Extras.id("artificial_hive"));
         Block colmeia = Registry.register(BuiltInRegistries.BLOCK, chaveBloco, new ColmeiaBlock(
-                BlockBehaviour.Properties.of().setId(chaveBloco).strength(2.5F).sound(SoundType.WOOD).noOcclusion()));
+                BlockBehaviour.Properties.ofFullCopy(Blocks.BEEHIVE).setId(chaveBloco).noOcclusion()));
         ResourceKey<Item> chaveItem = ResourceKey.create(Registries.ITEM, Extras.id("artificial_hive"));
         Item item = Registry.register(BuiltInRegistries.ITEM, chaveItem,
                 new BlockItem(colmeia, new Item.Properties().setId(chaveItem).useBlockDescriptionPrefix()));
