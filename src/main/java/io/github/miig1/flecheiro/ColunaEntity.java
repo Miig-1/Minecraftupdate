@@ -40,7 +40,7 @@ public class ColunaEntity extends Entity {
         if (!(level() instanceof ServerLevel nivel)) return;
         if (explosiva() && tickCount >= PAVIO) {
             discard();
-            nivel.explode(this, getX(), getY() + 1, getZ(), 2.0F, Level.ExplosionInteraction.NONE);
+            nivel.explode(this, getX(), getY() + 1, getZ(), 3.5F, Level.ExplosionInteraction.NONE);
         } else if (tickCount >= DURACAO) {
             discard();
         }

@@ -10,10 +10,10 @@
     "OvoFarejadorMixin",
     "InicioMansaoMixin",
     "MadeiraMansaoMixin",
-    "FrioMixin",
     "IlusionistaMixin",
     "ObjetivosAccessor",
-    "JoqueiZumbiMixin"
+    "JoqueiZumbiMixin",
+    "PoiTypesAccessor"
   ],
   "client": [
     "client.PaintMixin"

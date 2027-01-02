@@ -49,11 +49,11 @@ roupa(i, [(22, 40, 82), (34, 62, 112), (52, 92, 148), (78, 128, 182)], [(120, 19
 capuz(i, [(40, 82, 142), (64, 120, 178), (96, 156, 206), (134, 190, 228), (172, 214, 240)], [(168, 182, 200), (205, 216, 228), (232, 239, 246), (252, 253, 255)])
 olhos(i, (232, 246, 255), (60, 130, 200))
 ovos['iceologer'] = i
-# Ilusionista: capuz grafite com borda roxa e roupa roxa, como a textura nova dele
+# Ilusionista: capuz roxo com sombra grafite no rosto e roupa roxa, como a textura nova dele
 abrir('assets/minecraft/textures/entity/illager/illusioner.png')  # confere que o caminho que substituimos existe
 i = evoker.copy()
 roupa(i, [(24, 14, 26), (38, 22, 40), (58, 36, 60), (84, 54, 86)], [(52, 92, 94), (80, 124, 126), (122, 160, 160)])
-capuz(i, [(18, 22, 22), (28, 33, 33), (40, 46, 46), (54, 62, 62), (70, 78, 78)], [(48, 28, 52), (74, 46, 78), (104, 68, 106)])
+capuz(i, [(34, 18, 36), (48, 28, 52), (66, 40, 70), (84, 54, 86), (104, 68, 106)], [(22, 26, 26), (34, 40, 40), (50, 58, 58)])
 olhos(i, (232, 214, 196), (170, 40, 90))
 ovos['illusioner'] = i
 # Geomante: roupa de couro marrom, sobrancelhas pesadas e colar de cristais
