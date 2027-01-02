@@ -16,10 +16,10 @@ import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.resources.Identifier;
 
-/** Urso polar do jogo, com uma camada propria de pelos em 2D e a sela de dois lugares. */
+/** Modelo do urso polar do jogo com a textura gelada, mais uma camada propria de pelos em 2D e a sela de dois lugares. */
 public class UrsoRenderer extends MobRenderer<UrsoEntity, UrsoEstado, PolarBearModel> {
     public static final ModelLayerLocation ADORNOS = new ModelLayerLocation(Extras.id("polar_mount"), "main");
-    private static final Identifier URSO = Identifier.withDefaultNamespace("textures/entity/bear/polarbear.png");
+    private static final Identifier URSO = Extras.id("textures/entity/polar_mount_body.png");
 
     public static class Adornos extends EntityModel<UrsoEstado> {
         private final ModelPart sela;
