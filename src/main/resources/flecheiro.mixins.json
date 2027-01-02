@@ -10,7 +10,6 @@
     "OvoFarejadorMixin",
     "InicioMansaoMixin",
     "MadeiraMansaoMixin",
-    "FrioMixin",
     "IlusionistaMixin",
     "ObjetivosAccessor",
     "JoqueiZumbiMixin",
