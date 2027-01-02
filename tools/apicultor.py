@@ -1,64 +1,12 @@
-"""Apicultor: colmeia artificial (texturas montadas das do jogo), roupa do aldeao, trocas e dados."""
+"""Apicultor: roupa do aldeao, trocas e dados. A bancada e a colmeia do jogo."""
 V = 'src/main/resources/assets/vanillalike'
 D = 'src/main/resources/data'
 import random as _r
 _rnd = _r.Random(11)
 
-def _bloco(n): return abrir(f'assets/minecraft/textures/block/{n}.png').crop((0, 0, 16, 16))
-def _tingir(img, cor, forca):
-    o = img.copy()
-    for y in range(o.height):
-        for x in range(o.width):
-            c = o.getpixel((x, y))
-            if c[3]:
-                l = lum(c) / 180
-                o.putpixel((x, y), tuple(int(c[i] * (1 - forca) + min(255, cor[i] * l) * forca) for i in range(3)) + (c[3],))
-    return o
 def _mult(img, x, y, f):
     c = img.getpixel((x, y))
     img.putpixel((x, y), tuple(min(255, int(v * f)) for v in c[:3]) + (c[3],))
-
-# caixas empilhadas: tabuas claras com emendas, puxador e cera nos cantos
-caixa = _tingir(_bloco('birch_planks'), (226, 182, 104), .65)
-favo = _bloco('honeycomb_block')
-for x in range(16):
-    _mult(caixa, x, 7, .62); _mult(caixa, x, 12, .62)       # emendas das duas caixas (y 7 e 12 = alturas 9 e 4)
-    _mult(caixa, x, 8, 1.16); _mult(caixa, x, 2, 1.12)
-for y in (4, 9):                                            # puxadores
-    for x in range(6, 10): _mult(caixa, x, y, .5); _mult(caixa, x, y + 1, 1.15)
-for x, y in ((2, 11), (3, 11), (2, 10), (12, 6), (13, 6), (13, 5), (3, 6), (12, 11)):
-    caixa.putpixel((x, y), favo.getpixel((x, y)))
-frente = caixa.copy()
-for x in range(5, 11):                                      # entrada das abelhas (altura 4 a 6)
-    frente.putpixel((x, 10), (74, 45, 20, 255)); frente.putpixel((x, 11), (40, 24, 12, 255))
-for x in (4, 11): frente.putpixel((x, 11), favo.getpixel((x, 11)))
-teto = _tingir(_bloco('spruce_planks'), (150, 98, 54), .35)
-for x in range(16): _mult(teto, x, 0, 1.22); _mult(teto, x, 1, .7)
-perna = _bloco('stripped_spruce_log')
-mel = _bloco('honey_block_top')
-gotas = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
-for x, comp in ((3, 2), (4, 3), (5, 1), (8, 1), (11, 4), (12, 2)):   # mel escorrendo, em 2D
-    for k in range(comp):
-        y = 2 + k
-        c = mel.getpixel((x, y))
-        f = 1.15 - k * .13 + (.2 if k == comp - 1 else 0)
-        gotas.putpixel((x, y), tuple(min(255, int(v * f)) for v in c[:3]) + (235,))
-
-os.makedirs(V + '/textures/block', exist_ok=True)
-for n, t in (('caixa', caixa), ('frente', frente), ('teto', teto), ('perna', perna), ('gotas', gotas)):
-    t.save(f'{V}/textures/block/artificial_hive_{n}.png')
-
-def _el(de, ate, tex, faces=('north', 'south', 'east', 'west', 'up', 'down'), norte=None):
-    return {'from': de, 'to': ate, 'faces': {f: {'texture': norte if f == 'north' and norte else tex} for f in faces}}
-els = [_el([x, 0, z], [x + 2, 3, z + 2], '#perna') for x in (2, 12) for z in (2, 12)]
-els += [_el([1, 3, 0], [15, 4, 15], '#teto'), _el([2, 4, 2], [14, 14, 14], '#caixa', norte='#frente'),
-        _el([.5, 14, .5], [15.5, 16, 15.5], '#teto'), _el([2, 10, 1.9], [14, 14, 1.9], '#gotas', ('north',))]
-salvar(V + '/models/block/artificial_hive.json', {'parent': 'minecraft:block/block', 'elements': els, 'textures': {
-    **{k: f'vanillalike:block/artificial_hive_{k}' for k in ('caixa', 'frente', 'teto', 'perna', 'gotas')},
-    'particle': 'vanillalike:block/artificial_hive_caixa'}})
-salvar(V + '/blockstates/artificial_hive.json', {'variants': {f'facing={d}': {'model': 'vanillalike:block/artificial_hive', **({'y': y} if y else {})}
-       for d, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270))}})
-salvar(V + '/items/artificial_hive.json', {'model': {'type': 'minecraft:model', 'model': 'vanillalike:block/artificial_hive'}})
 
 # ---- roupa do aldeao (64x64, mesmas posicoes das roupas do jogo) ----
 roupa = Image.new('RGBA', (64, 64), (0, 0, 0, 0))
@@ -152,16 +100,9 @@ for nivel, lista in NIVEIS.items():
     salvar(f'{D}/vanillalike/trade_set/beekeeper/level_{nivel}.json', {'amount': 2,
            'random_sequence': f'vanillalike:trade_set/beekeeper/level_{nivel}', 'trades': f'#vanillalike:beekeeper/level_{nivel}'})
 
-salvar(f'{D}/minecraft/tags/point_of_interest_type/acquirable_job_site.json', {'values': ['vanillalike:beekeeper']})
-salvar(f'{D}/minecraft/tags/block/mineable/axe.json', {'values': ['vanillalike:artificial_hive']})
-salvar(f'{D}/vanillalike/loot_table/blocks/artificial_hive.json', {'type': 'minecraft:block', 'pools': [{'rolls': 1,
-       'entries': [{'type': 'minecraft:item', 'name': 'vanillalike:artificial_hive'}], 'conditions': [{'condition': 'minecraft:survives_explosion'}]}]})
-salvar(f'{D}/vanillalike/recipe/artificial_hive.json', {'type': 'minecraft:crafting_shaped', 'category': 'misc',
-       'key': {'S': '#minecraft:wooden_slabs', 'P': '#minecraft:planks', 'H': 'minecraft:honeycomb', 'V': 'minecraft:stick'},
-       'pattern': ['SSS', 'PHP', 'V V'], 'result': {'id': 'vanillalike:artificial_hive'}})
+salvar(f'{D}/minecraft/tags/point_of_interest_type/acquirable_job_site.json', {'values': ['minecraft:beehive']})
 import json as _json
-for _l, _bloco_n, _prof in (('pt_br', 'Colmeia Artificial', 'Apicultor'), ('en_us', 'Artificial Hive', 'Beekeeper')):
+for _l, _prof in (('pt_br', 'Apicultor'), ('en_us', 'Beekeeper')):
     with open(f'{V}/lang/{_l}.json') as _f: _d = _json.load(_f)
-    _d['block.vanillalike.artificial_hive'] = _bloco_n
     _d['entity.vanillalike.villager.beekeeper'] = _prof
     with open(f'{V}/lang/{_l}.json', 'w') as _f: _json.dump(_d, _f, ensure_ascii=False, indent=1)

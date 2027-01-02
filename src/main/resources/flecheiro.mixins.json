@@ -13,7 +13,7 @@
     "IlusionistaMixin",
     "ObjetivosAccessor",
     "JoqueiZumbiMixin",
-    "PoiTypesAccessor"
+    "ColmeiaVagaMixin"
   ],
   "client": [
     "client.PaintMixin"
