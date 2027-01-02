@@ -54,6 +54,9 @@ public class Teste implements FabricClientGameTest {
             srv.runCommand("tp @a 0.5 181.3 -0.3 0 10");
             ctx.waitTicks(40);
             ctx.takeScreenshot("biomas");
+            srv.runCommand("tp @a 3.4 181.4 1.2 45 8");
+            ctx.waitTicks(20);
+            ctx.takeScreenshot("chapeu");
         }
     }
 }
