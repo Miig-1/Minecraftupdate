@@ -1,5 +1,12 @@
 {
  "item.vanillalike.illusioner_spawn_egg": "Illusioner Spawn Egg",
  "item.vanillalike.penguin_spawn_egg": "Penguin Spawn Egg",
- "entity.vanillalike.penguin": "Penguin"
+ "entity.vanillalike.penguin": "Penguin",
+ "item.vanillalike.geomancer_spawn_egg": "Geomancer Spawn Egg",
+ "item.vanillalike.enchanter_spawn_egg": "Enchanter Spawn Egg",
+ "entity.vanillalike.geomancer": "Geomancer",
+ "entity.vanillalike.enchanter": "Enchanter",
+ "entity.vanillalike.column": "Stone Column",
+ "item.vanillalike.totem_desenterrado": "Unearthed Totem",
+ "item.vanillalike.totem_encantado": "Enchanted Totem"
 }

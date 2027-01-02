@@ -10,3 +10,6 @@ src/main/resources/assets/*/items/*_spawn_egg.json
 src/main/resources/data/vanillalike/structure/
 src/main/resources/data/vanillalike/worldgen/
 src/main/resources/data/vanillalike/tags/
+src/main/resources/assets/vanillalike/textures/item/totem_*
+src/main/resources/assets/vanillalike/models/item/totem_*
+src/main/resources/assets/vanillalike/items/totem_*

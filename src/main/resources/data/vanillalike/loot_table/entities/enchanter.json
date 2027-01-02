@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:entity",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "vanillalike:totem_encantado"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:book",
+     "functions": [
+      {
+       "function": "minecraft:enchant_randomly",
+       "options": "#minecraft:tradeable"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

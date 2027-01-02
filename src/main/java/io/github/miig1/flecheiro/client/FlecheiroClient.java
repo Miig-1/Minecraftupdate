@@ -19,6 +19,17 @@ public class FlecheiroClient implements ClientModInitializer {
         EntityRenderers.register((WritableRegistry) BuiltInClientRegistries.ENTITY_RENDERER, io.github.miig1.flecheiro.Extras.PINGUIM, PinguimRenderer::new);
         net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(PinguimRenderer.ADULTO, PinguimMalhas::adulto);
         net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(PinguimRenderer.FILHOTE, PinguimMalhas::filhote);
+        var geomante = new net.minecraft.client.model.geom.ModelLayerLocation(io.github.miig1.flecheiro.Extras.id("geomancer"), "main");
+        var encantador = new net.minecraft.client.model.geom.ModelLayerLocation(io.github.miig1.flecheiro.Extras.id("enchanter"), "main");
+        net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(geomante, GeomanteMalha::criar);
+        net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(encantador, EncantadorMalha::criar);
+        net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(
+                new net.minecraft.client.model.geom.ModelLayerLocation(io.github.miig1.flecheiro.Extras.id("column"), "main"), ColunaRenderer::malha);
+        EntityRenderers.register((WritableRegistry) BuiltInClientRegistries.ENTITY_RENDERER, io.github.miig1.flecheiro.Extras.GEOMANTE,
+                c -> new ConjuradorRenderer<io.github.miig1.flecheiro.GeomanteEntity>(c, new GeomanteModelo(c.bakeLayer(geomante)), "geomancer"));
+        EntityRenderers.register((WritableRegistry) BuiltInClientRegistries.ENTITY_RENDERER, io.github.miig1.flecheiro.Extras.ENCANTADOR,
+                c -> new ConjuradorRenderer<io.github.miig1.flecheiro.EncantadorEntity>(c, new EncantadorModelo(c.bakeLayer(encantador)), "enchanter"));
+        EntityRenderers.register((WritableRegistry) BuiltInClientRegistries.ENTITY_RENDERER, io.github.miig1.flecheiro.Extras.COLUNA, ColunaRenderer::new);
         HudElementRegistry.addLast(Flecheiro.id("tinta"), graphics -> {
             Minecraft mc = Minecraft.getInstance();
             if (mc.player == null) return;
