@@ -10,7 +10,9 @@
     "OvoFarejadorMixin",
     "InicioMansaoMixin",
     "MadeiraMansaoMixin",
-    "FrioMixin"
+    "FrioMixin",
+    "IlusionistaMixin",
+    "ObjetivosAccessor"
   ],
   "client": [
     "client.PaintMixin"

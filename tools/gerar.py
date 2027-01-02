@@ -106,33 +106,8 @@ for y in range(ic.height):
 os.makedirs('src/main/resources/assets/iceologer/textures/mob_effect', exist_ok=True)
 ic.save('src/main/resources/assets/iceologer/textures/mob_effect/resistencia_frio.png')
 
-# ovos proprios: a forma do ovo do evoker, repintada com as cores de cada mob
-def repintar(img, paleta):
-    out = img.copy()
-    vs = sorted({lum(img.getpixel((x, y))) for y in range(img.height) for x in range(img.width) if img.getpixel((x, y))[3]})
-    for y in range(img.height):
-        for x in range(img.width):
-            c = img.getpixel((x, y))
-            if c[3]:
-                k = vs.index(lum(c)) / max(1, len(vs) - 1) * (len(paleta) - 1)
-                a, f = int(k), k - int(k)
-                b = min(a + 1, len(paleta) - 1)
-                out.putpixel((x, y), tuple(int(paleta[a][i] * (1 - f) + paleta[b][i] * f) for i in range(3)) + (c[3],))
-    return out
-
-A = 'src/main/resources/assets/vanillalike'
-base = abrir('assets/minecraft/textures/item/evoker_spawn_egg.png')
-for mob, pal in {'iceologer': [(20, 40, 90), (60, 120, 190), (130, 200, 240), (235, 250, 255)],
-                 'illusioner': [(10, 25, 60), (30, 70, 150), (70, 130, 200), (190, 205, 225)],
-                 'geomancer': [(35, 30, 30), (95, 85, 80), (150, 145, 140), (235, 150, 225)],
-                 'enchanter': [(35, 5, 15), (110, 20, 45), (170, 40, 65), (250, 200, 60)],
-                 'penguin': [(12, 12, 18), (45, 48, 58), (230, 232, 235), (250, 190, 30)]}.items():
-    n = mob + '_spawn_egg'
-    os.makedirs(A + '/textures/item', exist_ok=True)
-    repintar(base, pal).save(f'{A}/textures/item/{n}.png')
-    salvar(f'{A}/models/item/{n}.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'vanillalike:item/{n}'}})
-    ns = 'iceologer' if mob == 'iceologer' else 'vanillalike'
-    salvar(f'src/main/resources/assets/{ns}/items/{n}.json', {'model': {'type': 'minecraft:model', 'model': f'vanillalike:item/{n}'}})
+exec(open('tools/ovos.py').read())
+exec(open('tools/gelo.py').read())
 
 # totens novos: o totem do jogo repintado; os olhos verdes ganham outra cor
 base = abrir('assets/minecraft/textures/item/totem_of_undying.png')

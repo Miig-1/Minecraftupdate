@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "flecheiro",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "name": "VanillaLikeUpdate",
   "description": "Mesa de flecheiro com pontas, hastes e efeitos.",
   "environment": "*",
