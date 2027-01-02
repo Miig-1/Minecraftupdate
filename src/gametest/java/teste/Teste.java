@@ -26,62 +26,36 @@ public class Teste implements FabricClientGameTest {
             for (String c : new String[] {"time set noon", "gamerule spawn_mobs false", "difficulty normal", "gamemode spectator @a"}) srv.runCommand(c);
             srv.runCommand("tp @a 0 200 0");
             ctx.waitTicks(100);
-            srv.runCommand("fill -12 180 -12 12 180 12 snow_block");
+            srv.runCommand("fill -14 180 -14 14 180 14 grass_block");
             srv.runCommand("gamemode creative @a");
-            // pose parada: adultos de frente e de lado, e filhote
-            srv.runCommand("tp @a 0.5 181 0.5 0 20");
-            srv.runCommand("summon vanillalike:penguin -1.0 181 3.5 {NoAI:1b,Rotation:[180f,0f]}");
-            srv.runCommand("summon vanillalike:penguin 0.6 181 3.5 {NoAI:1b,Rotation:[100f,0f]}");
-            srv.runCommand("summon vanillalike:penguin 2.0 181 3.5 {NoAI:1b,Rotation:[180f,0f],Age:-24000}");
+            srv.runCommand("tp @a 0.5 181 0.5 0 5");
+            srv.runCommand("summon vanillalike:geomancer -1.0 181 4 {NoAI:1b,Rotation:[180f,0f]}");
+            srv.runCommand("summon vanillalike:enchanter 1.0 181 4 {NoAI:1b,Rotation:[180f,0f]}");
+            srv.runCommand("summon vanillalike:enchanter 3.0 181 4 {NoAI:1b,Rotation:[90f,0f]}");
+            srv.runCommand("summon vanillalike:geomancer -3.0 181 4 {NoAI:1b,Rotation:[90f,0f]}");
             ctx.waitTicks(60);
-            ctx.takeScreenshot("pinguim_parado");
-            srv.runCommand("kill @e[type=vanillalike:penguin]");
-            // deslizando no gelo
-            srv.runCommand("fill -12 180 -12 12 180 12 blue_ice");
-            srv.runCommand("tp @a 0.5 182 -2.5 0 25");
-            for (int i = 0; i < 4; i++) srv.runCommand("summon vanillalike:penguin " + (i - 2) + " 181 4");
-            for (int i = 0; i < 10; i++) {
-                ctx.waitTicks(20);
-                int n = i;
-                srv.runOnServer(s -> {
-                    for (var e : s.overworld().getAllEntities()) if (e instanceof io.github.miig1.flecheiro.PinguimEntity p && p.deslizando()) {
-                        log("deslizando no tick " + n);
-                        break;
-                    }
-                });
-                if (i % 3 == 0) ctx.takeScreenshot("gelo" + i);
-            }
-            srv.runCommand("kill @e[type=vanillalike:penguin]");
-            // barco: dominio e empurrao
-            srv.runCommand("gamemode spectator @a");
-            srv.runCommand("tp @a 100 200 100");
-            ctx.waitTicks(100);
-            srv.runCommand("fill 88 178 88 112 178 160 stone");
-            srv.runCommand("fill 88 179 88 112 179 160 water");
-            srv.runCommand("fill 88 180 88 112 190 160 air");
-            ctx.waitTicks(40);
-            srv.runCommand("gamemode survival @a");
-            srv.runCommand("summon oak_boat 100 180 100 {Rotation:[0f,0f]}");
-            srv.runCommand("tp @a 100 181 100 0 20");
-            ctx.waitTicks(10);
-            srv.runCommand("ride @p mount @e[type=oak_boat,limit=1]");
-            ctx.waitTicks(40);
-            srv.runOnServer(s -> log("barco sem pinguim z=" + s.getPlayerList().getPlayers().get(0).getZ()));
-            srv.runCommand("summon vanillalike:penguin 103 180 97");
-            srv.runOnServer(s -> {
-                for (var e : s.overworld().getAllEntities()) if (e instanceof io.github.miig1.flecheiro.PinguimEntity p)
-                    p.tame(s.getPlayerList().getPlayers().get(0));
-            });
-            for (int i = 0; i < 8; i++) {
-                ctx.waitTicks(20);
-                srv.runOnServer(s -> {
-                    var j = s.getPlayerList().getPlayers().get(0);
-                    for (var e : s.overworld().getAllEntities()) if (e instanceof io.github.miig1.flecheiro.PinguimEntity p)
-                        log("barco z=" + j.getZ() + " pinguim dz=" + (p.getZ() - j.getZ()) + " dy=" + (p.getY() - j.getY()) + " empurrando=" + p.empurrando());
-                });
-                if (i == 2 || i == 5) {
-                    ctx.takeScreenshot("barco" + i);
+            ctx.takeScreenshot("novos_parados");
+            srv.runCommand("kill @e[type=!player]");
+            for (String mob : new String[] {"geomancer", "enchanter"}) {
+                srv.runCommand("gamemode survival @a");
+                srv.runCommand("tp @a 0.5 181 -3 0 10");
+                srv.runCommand("effect give @a resistance infinite 3");
+                srv.runCommand("effect give @a instant_health 1 10");
+                srv.runCommand("summon vanillalike:" + mob + " 0.5 181 7 {PersistenceRequired:1b}");
+                for (int i = 0; i < 24; i++) {
+                    ctx.waitTicks(6);
+                    if (i % 2 == 1) ctx.takeScreenshot(mob + (10 + i));
+                    if (i % 4 == 0) srv.runOnServer(s -> log("vida=" + s.getPlayerList().getPlayers().get(0).getHealth()
+                            + " colunas=" + s.overworld().getEntitiesOfClass(io.github.miig1.flecheiro.ColunaEntity.class, new AABB(-20, 170, -20, 20, 200, 20)).size()));
                 }
+                srv.runCommand("gamemode creative @a");
+                srv.runCommand("kill @e[type=vanillalike:" + mob + "]");
+                ctx.waitTicks(10);
+                srv.runOnServer(s -> {
+                    for (var e : s.overworld().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new AABB(-20, 170, -20, 20, 200, 20)))
+                        log("drop " + e.getItem() + " " + e.getItem().getComponents().get(net.minecraft.core.component.DataComponents.STORED_ENCHANTMENTS));
+                });
+                srv.runCommand("kill @e[type=!player]");
             }
         }
     }
