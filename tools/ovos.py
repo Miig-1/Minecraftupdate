@@ -106,6 +106,30 @@ for y, linha in enumerate(desenho):
         i.putpixel((x, y), tuple(max(0, min(255, v + d)) for v in cores_p[ch]) + (255,))
 ovos['penguin'] = i
 
+# Urso de montaria: o ovo do urso polar com a manta e os dois assentos
+i = abrir('assets/minecraft/textures/item/polar_bear_spawn_egg.png')
+corpo = [(x, y) for y in range(16) for x in range(16) if i.getpixel((x, y))[3]]
+pano = [(96, 22, 24), (132, 32, 32), (168, 48, 44), (196, 72, 60)]
+couro = [(74, 44, 24), (104, 64, 36), (136, 88, 50)]
+for x, y in corpo:
+    if 9 <= y <= 12: i.putpixel((x, y), tom(pano, x, y, .15))
+    if y == 12 and x % 2 == 0: i.putpixel((x, y), (226, 176, 66, 255))
+    if y in (1, 2) and 5 <= x <= 10: i.putpixel((x, y), tom(couro, x, y))
+ovos['polar_mount'] = i
+
+# vara com bacalhau: a vara com cenoura, trocando a cenoura pelo peixe
+vara = abrir('assets/minecraft/textures/item/carrot_on_a_stick.png').copy()
+for y in range(16):
+    for x in range(16):
+        r, g, b, a = vara.getpixel((x, y))
+        if a and ((r > 150 and r > b * 1.8) or (g > r * 1.1 and g > b * 1.3)): vara.putpixel((x, y), (0, 0, 0, 0))
+peixe = abrir('assets/minecraft/textures/item/cod.png').resize((10, 10), 0)
+vara.alpha_composite(peixe, (6, 6))
+os.makedirs(A + '/textures/item', exist_ok=True)
+vara.save(A + '/textures/item/cod_on_a_stick.png')
+salvar(A + '/models/item/cod_on_a_stick.json', {'parent': 'minecraft:item/handheld_rod', 'textures': {'layer0': 'vanillalike:item/cod_on_a_stick'}})
+salvar(A + '/items/cod_on_a_stick.json', {'model': {'type': 'minecraft:model', 'model': 'vanillalike:item/cod_on_a_stick'}})
+
 os.makedirs(A + '/textures/item', exist_ok=True)
 for mob, img in ovos.items():
     n = mob + '_spawn_egg'
