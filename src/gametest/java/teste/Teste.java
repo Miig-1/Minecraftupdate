@@ -103,6 +103,10 @@ public class Teste implements FabricClientGameTest {
             });
             ctx.waitTicks(20);
             ctx.takeScreenshot("sela");
+            srv.runOnServer(s -> s.getPlayerList().getPlayers().get(0).setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.ItemStack.EMPTY));
+            srv.runCommand("tp @a 3.5 182 1 40 20");
+            ctx.waitTicks(15);
+            ctx.takeScreenshot("sela_diagonal");
             srv.runOnServer(s -> {
                 var u = urso(s);
                 u.setNoAi(false);
@@ -110,7 +114,7 @@ public class Teste implements FabricClientGameTest {
                 j.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(io.github.miig1.flecheiro.Extras.VARA_BACALHAU));
                 var r = j.interactOn(u, net.minecraft.world.InteractionHand.MAIN_HAND, u.position());
                 j.setYRot(0);
-                log("montar: " + r + " veiculo=" + j.getVehicle() + " controla=" + (u.getControllingPassenger() == j));
+                log("controla=" + (u.getControllingPassenger() == j) + " montar=" + r);
             });
             ctx.waitTicks(10);
             ctx.runOnClient(mc -> { mc.player.setYRot(0); mc.player.setXRot(25); mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK); });
