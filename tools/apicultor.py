@@ -19,35 +19,34 @@ def pintar(x0, y0, w, h, tons, grao=(-1, 0, 0, 0, 1), base=3.6, queda=2.2):
             k = base - queda * y / max(1, h - 1) - (1 if x in (0, w - 1) and w > 2 else 0) + _rnd.choice(grao)
             roupa.putpixel((x0 + x, y0 + y), tons[max(0, min(5, int(round(k))))] + (255,))
 def ponto(x, y, cor): roupa.putpixel((x, y), tuple(cor) + (255,))
-# corpo e jaqueta longa de linho, acolchoada
-pintar(22, 20, 8, 6, LINHO, base=4); pintar(30, 20, 8, 6, LINHO, base=2)
-for x0, w in ((16, 6), (22, 8), (30, 6), (36, 8)): pintar(x0, 26, w, 12, LINHO)
-for x0, w in ((0, 6), (6, 8), (14, 6), (20, 8)):
-    pintar(x0, 44, w, 18, LINHO, base=3.8, queda=2.6)
-    for x in range(w):
-        for y in range(3, 16, 5): ponto(x0 + x, 44 + y + (x % 2), LINHO[1])          # costuras
-        if x % 3 != 1: ponto(x0 + x, 61, LINHO[0])                                   # barra desfiada
-    for x in range(w): ponto(x0 + x, 52, COURO[1]); ponto(x0 + x, 53, COURO[2 if x % 2 else 0])   # cinto
-# avental de couro com bolso de favo
-pintar(7, 53, 6, 8, COURO, base=4)
-for x in (7, 12): 
-    for y in range(44, 52): ponto(x, y, COURO[2 + y % 2])
+# so as pecas do oficio: o resto fica transparente para aparecer a roupa do bioma
+def _limpo(x0, y0, w, h):
+    for y in range(h):
+        for x in range(w): roupa.putpixel((x0 + x, y0 + y), (0, 0, 0, 0))
+# cinto em volta da jaqueta e alcas cruzadas atras
+for x in range(28):
+    ponto(x, 52, COURO[1 + (x % 5 == 0)]); ponto(x, 53, COURO[2 if x % 2 else 0])
+for k in range(8):
+    ponto(20 + k, 44 + k, COURO[3 - k % 2]); ponto(27 - k, 44 + k, COURO[2 - k % 2])
+# avental de couro com alcas, barra gasta e bolso de favo
+pintar(7, 49, 6, 13, COURO, base=4, queda=2.4)
+for x in (7, 12):
+    for y in range(44, 49): ponto(x, y, COURO[2 + y % 2])
+for x in (7, 9, 12): ponto(x, 62, COURO[1])
 for x, y, k in ((9, 55, 5), (10, 55, 4), (8, 56, 4), (9, 56, 2), (10, 56, 2), (11, 56, 3), (8, 57, 3), (9, 57, 5), (10, 57, 4), (11, 57, 1), (9, 58, 2), (10, 58, 1)):
     ponto(x, y, MEL[k])
-# gola
-for x in range(8, 12): ponto(x, 44, MEL[3 + x % 2])
-# bracos: mangas e luvas
-pintar(48, 22, 4, 4, LINHO, base=4); pintar(52, 22, 4, 4, LUVA)
-pintar(44, 26, 16, 12, LINHO)
+# gola de linho
+for x in range(6, 14): ponto(x, 44, LINHO[3 + x % 2])
+for x in (7, 8, 11, 12): ponto(x, 45, LINHO[2 + x % 2])
+# punhos de linho e luvas (bracos soltos do aldeao zumbi e bracos cruzados)
+pintar(52, 22, 4, 4, LUVA)
 for x in range(44, 60):
-    ponto(x, 31, LINHO[1])
+    ponto(x, 31, LINHO[3 + x % 2])
     for y in (32, 33): ponto(x, y, LUVA[3 - (y - 32) + _rnd.choice((0, 0, 1))])
-pintar(44, 38, 8, 4, LINHO, base=4); pintar(52, 38, 8, 4, LINHO, base=2)
-pintar(40, 42, 24, 4, LINHO)
 for y in range(42, 46):
-    for x in list(range(47, 49)) + list(range(59, 61)): ponto(x, y, LUVA[4 - (y - 42)])
-# pernas: calca e botas
-pintar(0, 26, 16, 12, rampa((116, 98, 72), 9))
+    for x in (47, 48, 59, 60): ponto(x, y, LUVA[4 - (y - 42)])
+    ponto(46, y, LINHO[3 + y % 2]); ponto(49, y, LINHO[3 + y % 2])
+# botas
 for x in range(16):
     ponto(x, 33, LUVA[4])
     for y in range(34, 38): ponto(x, y, LUVA[max(0, 3 - (y - 34) + _rnd.choice((-1, 0, 0)))])
