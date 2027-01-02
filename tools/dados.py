@@ -3,13 +3,13 @@ def w(p, o):
     os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, 'w').write(json.dumps(o, indent=2, ensure_ascii=False) + '\n')
 RES = 'src/main/resources'
-w(f'{RES}/fabric.mod.json', {"schemaVersion": 1, "id": "flecheiro", "version": "0.9.0", "name": "VanillaLikeUpdate",
+w(f'{RES}/fabric.mod.json', {"schemaVersion": 1, "id": "flecheiro", "version": "0.10.0", "name": "VanillaLikeUpdate",
   "description": "Mesa de flecheiro com pontas, hastes e efeitos.", "environment": "*",
   "entrypoints": {"main": ["io.github.miig1.flecheiro.Flecheiro"], "client": ["io.github.miig1.flecheiro.client.FlecheiroClient"]},
   "mixins": ["flecheiro.mixins.json"],
   "depends": {"fabricloader": ">=0.20.1", "minecraft": "~26.4", "java": ">=25", "fabric-api": "*"}})
 w(f'{RES}/flecheiro.mixins.json', {"required": True, "package": "io.github.miig1.flecheiro.mixin", "compatibilityLevel": "JAVA_25",
-  "mixins": ["MonsterMixin", "SkeletonSpawnMixin", "PiglinSpawnMixin", "MansaoMixin", "OvoFarejadorMixin", "InicioMansaoMixin", "MadeiraMansaoMixin", "FrioMixin", "IlusionistaMixin", "ObjetivosAccessor", "JoqueiZumbiMixin"], "client": ["client.PaintMixin"], "injectors": {"defaultRequire": 1}})
+  "mixins": ["MonsterMixin", "SkeletonSpawnMixin", "PiglinSpawnMixin", "MansaoMixin", "OvoFarejadorMixin", "InicioMansaoMixin", "MadeiraMansaoMixin", "FrioMixin", "IlusionistaMixin", "ObjetivosAccessor", "JoqueiZumbiMixin", "PoiTypesAccessor"], "client": ["client.PaintMixin"], "injectors": {"defaultRequire": 1}})
 w(f'{RES}/data/minecraft/tags/item/arrows.json', {"values": ["flecheiro:flecha"]})
 
 trocas = {2: [('copper', 'minecraft:copper_ingot', 4, 1), ('bambu', 'minecraft:bamboo', 8, 1)],

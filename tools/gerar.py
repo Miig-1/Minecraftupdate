@@ -126,3 +126,4 @@ for n, corpo, olhos in (('totem_desenterrado', [(45, 28, 16), (95, 62, 36), (140
     salvar(f'{A}/items/{n}.json', {'model': {'type': 'minecraft:model', 'model': f'vanillalike:item/{n}'}})
 
 exec(open('tools/fossil.py').read())
+exec(open('tools/apicultor.py').read())
