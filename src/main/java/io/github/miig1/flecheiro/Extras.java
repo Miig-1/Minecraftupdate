@@ -79,7 +79,19 @@ public final class Extras {
                 net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().setId(chave).noCollision().noOcclusion().noLootTable()));
     }
 
+    private static final ResourceKey<EntityType<?>> URSO_KEY = ResourceKey.create(Registries.ENTITY_TYPE, id("polar_mount"));
+    public static final EntityType<UrsoEntity> URSO = Registry.register(BuiltInRegistries.ENTITY_TYPE, URSO_KEY,
+            EntityType.Builder.<UrsoEntity>of(UrsoEntity::new, MobCategory.CREATURE)
+                    .sized(1.4F, 1.4F).clientTrackingRange(10).build(URSO_KEY));
+
+    private static final ResourceKey<Item> VARA_KEY = ResourceKey.create(Registries.ITEM, id("cod_on_a_stick"));
+    public static final Item VARA_BACALHAU = Registry.register(BuiltInRegistries.ITEM, VARA_KEY,
+            new net.minecraft.world.item.FoodOnAStickItem<>(URSO, 3, new Item.Properties().setId(VARA_KEY).durability(100)));
+
     static void registrar() {
+        FabricDefaultAttributeRegistry.register(URSO, UrsoEntity.atributos());
+        ovo("polar_mount", URSO);
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(tab -> tab.accept(VARA_BACALHAU));
         bloco("gelo_nevado");
         bloco("pingente_base");
         bloco("pingente_ponta");

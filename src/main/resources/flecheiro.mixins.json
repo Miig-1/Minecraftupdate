@@ -12,7 +12,8 @@
     "MadeiraMansaoMixin",
     "FrioMixin",
     "IlusionistaMixin",
-    "ObjetivosAccessor"
+    "ObjetivosAccessor",
+    "JoqueiZumbiMixin"
   ],
   "client": [
     "client.PaintMixin"

@@ -30,6 +30,8 @@ public class FlecheiroClient implements ClientModInitializer {
         EntityRenderers.register((WritableRegistry) BuiltInClientRegistries.ENTITY_RENDERER, io.github.miig1.flecheiro.Extras.ENCANTADOR,
                 c -> new ConjuradorRenderer<io.github.miig1.flecheiro.EncantadorEntity>(c, new EncantadorModelo(c.bakeLayer(encantador)), "enchanter"));
         EntityRenderers.register((WritableRegistry) BuiltInClientRegistries.ENTITY_RENDERER, io.github.miig1.flecheiro.Extras.COLUNA, ColunaRenderer::new);
+        net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(UrsoRenderer.ADORNOS, UrsoMalha::criar);
+        EntityRenderers.register((WritableRegistry) BuiltInClientRegistries.ENTITY_RENDERER, io.github.miig1.flecheiro.Extras.URSO, UrsoRenderer::new);
         HudElementRegistry.addLast(Flecheiro.id("tinta"), graphics -> {
             Minecraft mc = Minecraft.getInstance();
             if (mc.player == null) return;

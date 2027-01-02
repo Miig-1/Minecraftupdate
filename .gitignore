@@ -16,3 +16,6 @@ src/main/resources/assets/vanillalike/items/totem_*
 src/main/resources/assets/vanillalike/textures/block/
 src/main/resources/assets/vanillalike/models/block/
 src/main/resources/assets/vanillalike/blockstates/
+src/main/resources/assets/vanillalike/textures/item/cod_*
+src/main/resources/assets/vanillalike/models/item/cod_*
+src/main/resources/assets/vanillalike/items/cod_*

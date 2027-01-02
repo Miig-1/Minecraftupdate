@@ -1,1 +1,7 @@
-{"replace": false, "values": ["iceologer:iceologer"]}
+{
+ "values": [
+  "iceologer:iceologer",
+  "vanillalike:polar_mount",
+  "vanillalike:penguin"
+ ]
+}
